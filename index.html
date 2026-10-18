@@ -1013,6 +1013,20 @@
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
             flex-shrink: 0;
             transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .t-avatar-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .t-avatar-contain {
+            object-fit: contain !important;
+            padding: 4px;
+            background: #ffffff;
         }
 
         .testimonial-card:hover .t-avatar-monogram {
@@ -1207,6 +1221,14 @@
             color: white;
             box-shadow: 0 0 25px var(--glow-color);
             flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .t-modal-avatar-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
         }
 
         .t-modal-headings h3 {
@@ -2324,7 +2346,9 @@
                     <div>
                         <div class="t-card-header">
                             <div class="t-author-box">
-                                <div class="t-avatar-monogram">ME</div>
+                                <div class="t-avatar-monogram">
+                                    <img src="img/testimonials/ME.jpeg" alt="Murugan Enterprises Logo" class="t-avatar-img">
+                                </div>
                                 <div class="t-author-meta">
                                     <h3>Murugan Enterprises</h3>
                                     <span>Founder & CEO</span>
@@ -2350,7 +2374,9 @@
                     <div>
                         <div class="t-card-header">
                             <div class="t-author-box">
-                                <div class="t-avatar-monogram">WF</div>
+                                <div class="t-avatar-monogram">
+                                    <img src="img/testimonials/WW.jpeg" alt="Willoway Farms Logo" class="t-avatar-img">
+                                </div>
                                 <div class="t-author-meta">
                                     <h3>Willoway Farms</h3>
                                     <span>Chief Strategy Officer (CSO)</span>
@@ -2376,7 +2402,9 @@
                     <div>
                         <div class="t-card-header">
                             <div class="t-author-box">
-                                <div class="t-avatar-monogram">BC</div>
+                                <div class="t-avatar-monogram" style="background: #000;">
+                                    <img src="img/testimonials/BA.jpeg" alt="BioAlchemy Crew Logo" class="t-avatar-img">
+                                </div>
                                 <div class="t-author-meta">
                                     <h3>BioAlchemy Crew</h3>
                                     <span>Co-Founder</span>
@@ -2402,7 +2430,9 @@
                     <div>
                         <div class="t-card-header">
                             <div class="t-author-box">
-                                <div class="t-avatar-monogram">ZF</div>
+                                <div class="t-avatar-monogram" style="background: #000;">
+                                    <img src="img/testimonials/Z.jpeg" alt="ZFlow Logo" class="t-avatar-img">
+                                </div>
                                 <div class="t-author-meta">
                                     <h3>ZFlow</h3>
                                     <span>Founder</span>
@@ -2428,7 +2458,9 @@
                     <div>
                         <div class="t-card-header">
                             <div class="t-author-box">
-                                <div class="t-avatar-monogram">RC</div>
+                                <div class="t-avatar-monogram" style="background: #140d1f;">
+                                    <img src="img/testimonials/RGR.jpeg" alt="RGR Creation Logo" class="t-avatar-img">
+                                </div>
                                 <div class="t-author-meta">
                                     <h3>RGR Creation</h3>
                                     <span>Founder</span>
@@ -2454,7 +2486,9 @@
                     <div>
                         <div class="t-card-header">
                             <div class="t-author-box">
-                                <div class="t-avatar-monogram">KC</div>
+                                <div class="t-avatar-monogram">
+                                    <img src="img/testimonials/KC.jpeg" alt="Kannagi & Co. Logo" class="t-avatar-img">
+                                </div>
                                 <div class="t-author-meta">
                                     <h3>Kannagi & Co.</h3>
                                     <span>Founder</span>
@@ -2480,7 +2514,9 @@
                     <div>
                         <div class="t-card-header">
                             <div class="t-author-box">
-                                <div class="t-avatar-monogram">AT</div>
+                                <div class="t-avatar-monogram" style="background: #ffffff;">
+                                    <img src="img/testimonials/AT.jpeg" alt="Aaqil Tarpaulins Logo" class="t-avatar-img t-avatar-contain">
+                                </div>
                                 <div class="t-author-meta">
                                     <h3>Aaqil Tarpaulins</h3>
                                     <span>Founder</span>
@@ -2936,6 +2972,7 @@
                 name: "Murugan Enterprises",
                 role: "Founder & CEO",
                 initials: "ME",
+                logo: "img/testimonials/ME.jpeg",
                 metric: "₹15+ LAKH REVENUE GENERATED",
                 scope: "Software & Web Development • E-Commerce • Strategic Branding",
                 paragraphs: [
@@ -2951,6 +2988,7 @@
                 name: "Willoway Farms",
                 role: "Chief Strategy Officer (CSO)",
                 initials: "WF",
+                logo: "img/testimonials/WW.jpeg",
                 metric: "7 TO 8 FIGURES (₹2.36 CR PIPELINE)",
                 scope: "Strategic Planning • Content Strategy • Business Development & Execution",
                 paragraphs: [
@@ -2966,6 +3004,7 @@
                 name: "BioAlchemy Crew",
                 role: "Co-Founder",
                 initials: "BC",
+                logo: "img/testimonials/BA.jpeg",
                 metric: "HIGH-SCHOOL TO REAL-WORLD VENTURE",
                 scope: "Real-World Venture Modeling • Strategic Thinking • Mentorship",
                 paragraphs: [
@@ -2983,6 +3022,7 @@
                 name: "ZFlow",
                 role: "Founder",
                 initials: "ZF",
+                logo: "img/testimonials/Z.jpeg",
                 metric: "STUDENT FOUNDER TO AUTOMATION ROADMAP",
                 scope: "WhatsApp Automation Positioning • Business Strategy • Founder Mindset",
                 paragraphs: [
@@ -2999,6 +3039,7 @@
                 name: "RGR Creation",
                 role: "Founder",
                 initials: "RC",
+                logo: "img/testimonials/RGR.jpeg",
                 metric: "ACTIVE PIPELINE ACROSS SOUTHERN TN",
                 scope: "Product Sourcing • Supplier Identification • Sampling • Pricing & Sales",
                 paragraphs: [
@@ -3017,6 +3058,7 @@
                 name: "Kannagi & Co.",
                 role: "Founder",
                 initials: "KC",
+                logo: "img/testimonials/KC.jpeg",
                 metric: "STRATEGIC DISTRIBUTION EXPANSION",
                 scope: "Business Model Analysis • Brand Positioning • Structured Sales Strategy",
                 paragraphs: [
@@ -3035,6 +3077,8 @@
                 name: "Aaqil Tarpaulins",
                 role: "Founder",
                 initials: "AT",
+                logo: "img/testimonials/AT.jpeg",
+                logoContain: true,
                 metric: "B2B DIGITAL TRANSFORMATION",
                 scope: "Website Development • Multi-Industry Positioning • B2B Authority",
                 paragraphs: [
@@ -3064,7 +3108,13 @@
             const data = testimonialsData[id];
             if (!data) return;
 
-            if (tModalAvatar) tModalAvatar.innerText = data.initials;
+            if (tModalAvatar) {
+                if (data.logo) {
+                    tModalAvatar.innerHTML = `<img src="${data.logo}" alt="${data.name} Logo" class="t-modal-avatar-img ${data.logoContain ? 't-avatar-contain' : ''}">`;
+                } else {
+                    tModalAvatar.innerText = data.initials;
+                }
+            }
             if (tModalName) tModalName.innerText = data.name;
             if (tModalRole) tModalRole.innerText = data.role;
             if (tModalMetric) tModalMetric.innerText = data.metric;
