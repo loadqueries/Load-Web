@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "uberdesigner": {
+      "url": "https://uberdesigner.ai/api/mcp",
+      "type": "http"
+    }
+  }
+}
