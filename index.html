@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#050505">
-    <title>LOAD - Content-Driven Brand Building Agency</title>
+    <title>LOAD - Building Brands</title>
     <meta name="description" content="LOAD is a content-driven brand building agency. Systematic brand acceleration from obscurity to authority.">
     <link rel="icon" type="image/png" href="img/tab-logo.png">
 
@@ -18,14 +18,9 @@
     <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
 
     <style>
-        /* ==========================================================================
-           LOAD — KINETIC GLASS & ARCHITECTURAL BRAND SYSTEM
-           Color System: #000000 / #050505 / #0f0f0f / #141414 / #ffffff / #800020 / #9E1B32 / #5C0018
-           ========================================================================== */
+        /* LOAD — KINETIC GLASS & ARCHITECTURAL BRAND SYSTEM */
         :root {
             --primary: #FF2A1F;
-            --primary-dark: #0f0f0f;
-            --bg-black: #000000;
             --bg-deep: #050505;
             --text-primary: #ffffff;
             --text-secondary: #cccccc;
@@ -34,11 +29,6 @@
             --grad-end: #D91414;
             --glow-color: rgba(255, 42, 31, 0.55);
 
-            /* Section-scoped accent defaults (overridden per section) */
-            --sec-accent: var(--primary);
-            --sec-start: var(--grad-start);
-            --sec-end: var(--grad-end);
-
             /* Solid Surfaces */
             --glass-panel: #0a0a0a;
             --glass-card: #141414;
@@ -46,27 +36,25 @@
             --glass-border: rgba(255, 255, 255, 0.14);
 
             /* Typography */
-            --display: 'Big Shoulders Display', 'Syne', Impact, sans-serif;
-            --syne: 'Syne', sans-serif;
-            --text: 'Montserrat', system-ui, -apple-system, sans-serif;
-            --mono: 'JetBrains Mono', monospace;
-            --stencil: 'Black Ops One', cursive;
+            --ld-font-display: 'Big Shoulders Display', 'Syne', Impact, sans-serif;
+            --ld-font-syne: 'Syne', sans-serif;
+            --ld-font-body: 'Montserrat', system-ui, -apple-system, sans-serif;
+            --ld-font-mono: 'JetBrains Mono', monospace;
+            --ld-font-stencil: 'Black Ops One', cursive;
 
             /* Geometry & Tactile Shadows */
-            --frame: clamp(8px, 1.2vw, 16px);
-            --r-s: 12px;
-            --r-m: 22px;
-            --r-l: 36px;
-            --r-xl: 46px;
-            --extrude-s: 4px 5px 0 #000000;
-            --extrude-m: 6px 8px 0 #000000;
-            --extrude-l: 10px 12px 0 #000000;
-            --extrude-red: 6px 8px 0 var(--primary);
+            --ld-frame: clamp(8px, 1.2vw, 16px);
+            --ld-r-l: 36px;
+            --ld-r-xl: 46px;
+            --ld-shadow-s: 4px 5px 0 #000000;
+            --ld-shadow-m: 6px 8px 0 #000000;
+            --ld-shadow-l: 10px 12px 0 #000000;
+            --ld-shadow-red: 6px 8px 0 var(--primary);
 
             /* Motion */
-            --spring: cubic-bezier(.34, 1.56, .64, 1);
-            --out: cubic-bezier(.22, 1, .36, 1);
-            --hover: .5s cubic-bezier(.22, 1, .36, 1);
+            --ld-spring: cubic-bezier(.34, 1.56, .64, 1);
+            --ld-out: cubic-bezier(.22, 1, .36, 1);
+            --ld-hover: .5s cubic-bezier(.22, 1, .36, 1);
         }
 
         @font-face {
@@ -89,7 +77,7 @@
             -ms-overflow-style: none;
             background: var(--bg-deep);
             color: var(--text-primary);
-            font-family: var(--text);
+            font-family: var(--ld-font-body);
             font-size: 16px;
             line-height: 1.55;
             -webkit-font-smoothing: antialiased;
@@ -108,8 +96,8 @@
         a { color: inherit; text-decoration: none; }
 
         /* Typography Helpers */
-        .display {
-            font-family: var(--display);
+        .ld-display {
+            font-family: var(--ld-font-display);
             font-weight: 900;
             text-transform: uppercase;
             line-height: 0.92;
@@ -120,7 +108,7 @@
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            font-family: var(--mono);
+            font-family: var(--ld-font-mono);
             font-size: 12px;
             font-weight: 700;
             letter-spacing: 0.14em;
@@ -152,8 +140,8 @@
             background: rgba(255, 255, 255, 0.06);
         }
 
-        /* Masked Word Reveals */
-        .rv-line {
+        
+        .ld-line {
             display: block;
             overflow: clip;
             padding: 0.12em 0 0.24em;
@@ -161,30 +149,28 @@
             line-height: 1.08;
         }
 
-        .rv-word {
+        .ld-word {
             display: inline-block;
             will-change: transform;
             padding-bottom: 0.04em;
         }
 
-        .frame { padding: 0 var(--frame); }
-        .section-gap { margin-top: var(--frame); }
+        .ld-section { padding: 0 var(--ld-frame); }
+        .section-gap { margin-top: var(--ld-frame); }
 
-        .panel {
+        .ld-box {
             background: var(--glass-panel);
             border: 1.5px solid var(--glass-border);
-            border-radius: var(--r-l);
+            border-radius: var(--ld-r-l);
             position: relative;
             overflow: hidden;
             box-shadow: 0 24px 64px rgba(0, 0, 0, 0.48);
         }
 
-        .panel--visible { overflow: visible; }
-        .wrap { width: min(1320px, 100% - 64px); margin: 0 auto; }
+        .ld-box--visible { overflow: visible; }
+        .ld-wrap { width: min(1320px, 100% - 64px); margin: 0 auto; }
 
-        /* ==========================================================================
-           GLOBAL ANIMATED ABSTRACT BACKGROUND (Visible Through Glass Cards)
-           ========================================================================== */
+        /* GLOBAL ANIMATED ABSTRACT BACKGROUND */
         .bg-universe {
             position: fixed;
             inset: 0;
@@ -281,9 +267,7 @@
         @keyframes spinSlow { to { transform: rotate(360deg); } }
         @keyframes spinSlowRev { to { transform: rotate(-360deg); } }
 
-        /* ==========================================================================
-           OPENING LOGO MORPH PRELOADER (Hands 'O' -> Full LOAD -> Docks to Navbar)
-           ========================================================================== */
+        /* OPENING LOGO MORPH PRELOADER */
         .loader-screen {
             position: fixed;
             inset: 0;
@@ -296,17 +280,6 @@
             overflow: hidden;
         }
 
-        .loader-bg-ring {
-            position: absolute;
-            width: 220px;
-            height: 220px;
-            border-radius: 50%;
-            border: 1.5px dashed rgba(158, 27, 50, 0.45);
-            box-shadow: 0 0 80px rgba(158, 27, 50, 0.25);
-            animation: spinSlow 14s linear infinite;
-            pointer-events: none;
-        }
-
         .intro-logo-stage {
             position: relative;
             width: clamp(210px, 28vw, 310px);
@@ -317,7 +290,7 @@
             will-change: transform, opacity;
         }
 
-        /* Centered Hands Circle ('O') */
+        
         .intro-hands-o {
             position: absolute;
             left: 50%;
@@ -329,7 +302,7 @@
             will-change: transform, opacity;
         }
 
-        /* Full LOAD Logo Revealed at Center */
+        
         .intro-full-logo {
             position: relative;
             width: 100%;
@@ -353,18 +326,7 @@
             object-fit: contain;
         }
 
-        .intro-caption {
-            margin-top: 26px;
-            font-family: var(--mono);
-            font-size: 11px;
-            letter-spacing: 0.24em;
-            text-transform: uppercase;
-            color: rgba(255, 255, 255, 0.65);
-        }
-
-        /* ==========================================================================
-           HORIZONTAL FROSTED-GLASS NAVBAR (EQUAL COLUMNS + V1 UNDERLINE + 'O' ORB)
-           ========================================================================== */
+        /* HORIZONTAL FROSTED-GLASS NAVBAR */
         .gn-wrap {
             --nu: min(1px, calc((100vw - 24px) / 860));
             --gn-stage-w: calc(860 * var(--nu));
@@ -384,7 +346,7 @@
 
             position: fixed;
             z-index: 120;
-            top: calc(var(--frame) + 12px);
+            top: calc(var(--ld-frame) + 12px);
             left: 50%;
             transform: translateX(-50%);
             width: var(--gn-stage-w);
@@ -520,7 +482,7 @@
             height: calc(22 * var(--nu));
             width: auto;
             object-fit: contain;
-            transition: transform 0.35s var(--out);
+            transition: transform 0.35s var(--ld-out);
         }
 
         .gn-brand:hover img {
@@ -539,7 +501,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-family: 'Geist', var(--text), sans-serif;
+            font-family: 'Geist', var(--ld-font-body), sans-serif;
             font-size: calc(16 * var(--nu));
             font-weight: 400;
             letter-spacing: -0.02em;
@@ -630,8 +592,8 @@
             display: none;
             position: fixed;
             z-index: 120;
-            top: calc(var(--frame) + 12px);
-            right: calc(var(--frame) + 12px);
+            top: calc(var(--ld-frame) + 12px);
+            right: calc(var(--ld-frame) + 12px);
             width: 56px;
             height: 56px;
             border-radius: 50%;
@@ -649,157 +611,112 @@
             object-fit: contain;
         }
 
-        /* Mobile / Circle-Wipe Overlay Menu */
-        .burger, .burger::before {
-            display: block;
-            width: 15px;
-            height: 2px;
-            border-radius: 2px;
-            background: currentColor;
-            position: relative;
-        }
-        .burger { transform: translateY(-3px); }
-        .burger::before { content: ''; position: absolute; top: 6px; left: 0; }
-
-        .menu {
+        
+        .ld-drawer {
             position: fixed;
             inset: 0;
             z-index: 220;
-            background: rgba(5, 5, 5, 0.96);
-            backdrop-filter: blur(24px);
+            background: rgba(4, 4, 5, 0.72);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            display: flex;
+            justify-content: flex-end;
+            padding: 16px;
+        }
+
+        .ld-drawer__sheet {
+            width: min(360px, 100%);
+            height: 100%;
+            border-radius: 28px;
+            background: linear-gradient(180deg, rgba(28, 28, 32, 0.92), rgba(12, 12, 14, 0.96));
+            border: 1.5px solid rgba(255, 255, 255, 0.16);
+            box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.24), 0 28px 70px rgba(0, 0, 0, 0.85);
+            padding: 24px 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            will-change: transform, opacity;
+        }
+
+        .ld-drawer__head {
             display: flex;
             align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            padding: 32px;
+            justify-content: space-between;
+            padding-bottom: 18px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
 
-        .menu__grid-bg {
-            position: absolute;
-            inset: 0;
-            background-image:
-                linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-            background-size: 48px 48px;
-            pointer-events: none;
+        .ld-drawer__head img {
+            height: 22px;
+            width: auto;
         }
 
-        .menu__close {
-            position: absolute;
-            top: 26px;
-            right: 26px;
-            height: 46px;
-            padding: 0 22px;
-            border-radius: 999px;
-            background: #ffffff;
-            color: #000000;
-            border: 2px solid #000000;
-            box-shadow: var(--extrude-s);
-            font-family: var(--syne);
-            font-weight: 800;
-            font-size: 14px;
-            text-transform: uppercase;
-            z-index: 5;
-            transition: transform var(--hover), background 0.25s, color 0.25s;
-        }
-
-        .menu__close:hover {
-            transform: scale(1.08);
-            background: var(--primary);
+        .ld-drawer__close {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255, 255, 255, 0.22);
+            background: rgba(255, 255, 255, 0.06);
             color: #ffffff;
-        }
-
-        .menu__inner {
-            position: relative;
-            z-index: 2;
-            width: min(1140px, 100%);
+            font-size: 16px;
             display: grid;
-            grid-template-columns: 1.3fr 0.7fr;
-            gap: 40px;
-            align-items: center;
+            place-items: center;
+            transition: background 0.25s, border-color 0.25s;
         }
 
-        .menu__list {
+        .ld-drawer__close:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .ld-drawer__list {
             list-style: none;
             display: flex;
             flex-direction: column;
-            align-items: flex-start;
-            gap: 14px;
+            gap: 8px;
+            margin: 22px 0 auto;
         }
 
-        .menu__pill { transform-origin: 20% 50%; }
-        .menu__pill:nth-child(2) { margin-left: 3.5vw; }
-        .menu__pill:nth-child(3) { margin-left: 1vw; }
-        .menu__pill:nth-child(4) { margin-left: 5vw; }
-        .menu__pill:nth-child(5) { margin-left: 2vw; }
-
-        .menu__pill-in {
-            display: inline-flex;
-            align-items: center;
-            gap: 16px;
-            background: var(--pc, #141414);
-            color: var(--tc, #ffffff);
-            border: 2.5px solid var(--bc, rgba(255, 255, 255, 0.22));
-            box-shadow: 6px 8px 0 rgba(158, 27, 50, 0.35);
-            font-family: var(--display);
-            font-weight: 900;
-            font-size: clamp(44px, 6.8vw, 102px);
-            line-height: 0.92;
-            text-transform: uppercase;
-            padding: 0.14em 0.42em 0.08em;
-            border-radius: 999px;
-            transition: transform var(--hover), box-shadow 0.3s;
-        }
-
-        .menu__pill-num {
-            font-family: var(--mono);
-            font-size: clamp(12px, 1.2vw, 16px);
-            opacity: 0.75;
-        }
-
-        .menu__pill-in:hover {
-            transform: rotate(3deg) scale(1.06);
-            box-shadow: 8px 10px 0 var(--primary);
-        }
-
-        .menu__emblem {
-            justify-self: center;
-            width: min(280px, 28vw);
-            aspect-ratio: 1;
-            border-radius: 50%;
-            background: rgba(16, 16, 16, 0.75);
-            border: 2.5px solid var(--primary);
-            box-shadow: 0 0 60px rgba(158, 27, 50, 0.28), var(--extrude-l);
+        .ld-drawer__item {
+            width: 100%;
             display: flex;
-            flex-direction: column;
             align-items: center;
-            justify-content: center;
-            gap: 14px;
-            padding: 28px;
-            text-align: center;
-            position: relative;
+            justify-content: space-between;
+            padding: 15px 16px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.03);
+            color: #ffffff;
+            font-family: 'Geist', var(--ld-font-body), sans-serif;
+            font-size: 20px;
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            transition: background 0.25s, border-color 0.25s, transform 0.25s;
         }
 
-        .menu__emblem-ring {
-            position: absolute;
-            inset: 12px;
-            border-radius: 50%;
-            border: 1.5px dashed rgba(158, 27, 50, 0.55);
-            animation: spinSlow 24s linear infinite;
+        .ld-drawer__item:hover {
+            background: rgba(255, 42, 31, 0.14);
+            border-color: rgba(255, 42, 31, 0.55);
+            transform: translateX(4px);
         }
 
-        .menu__emblem img { width: 62%; height: auto; object-fit: contain; }
-        .menu__emblem span {
-            font-family: var(--mono);
+        .ld-drawer__num {
+            font-family: 'Geist Mono', var(--ld-font-mono), monospace;
+            font-size: 12px;
+            color: var(--primary);
+        }
+
+        .ld-drawer__foot {
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-family: var(--ld-font-mono);
             font-size: 11px;
-            letter-spacing: 0.16em;
+            letter-spacing: 0.14em;
             text-transform: uppercase;
-            color: var(--text-secondary);
+            color: var(--text-muted);
         }
 
-        /* ==========================================================================
-           BUTTONS (Magnetic Spring Physics)
-           ========================================================================== */
+        /* BUTTONS */
         .btn-load {
             --h: 60px;
             position: relative;
@@ -811,50 +728,23 @@
             padding: 0 30px;
             border-radius: 999px;
             border: 2.5px solid transparent;
-            font-family: var(--syne);
+            font-family: var(--ld-font-syne);
             font-weight: 700;
             font-size: 15px;
             letter-spacing: 0.02em;
             white-space: nowrap;
             will-change: transform;
             user-select: none;
-            transition: background-color 0.35s var(--out), color 0.35s var(--out), border-color 0.35s var(--out), box-shadow 0.35s var(--out);
+            transition: background-color 0.35s var(--ld-out), color 0.35s var(--ld-out), border-color 0.35s var(--ld-out), box-shadow 0.35s var(--ld-out);
         }
 
         .btn-load--m { --h: 48px; padding: 0 22px; font-size: 14px; gap: 9px; }
-
-        .btn-load--primary {
-            background: linear-gradient(90deg, var(--grad-start), var(--grad-end));
-            color: #ffffff;
-            border-color: #000000;
-            box-shadow: 0 8px 26px rgba(158, 27, 50, 0.45), var(--extrude-s);
-        }
-
-        .btn-load--primary:hover {
-            background: rgba(10, 10, 10, 0.85);
-            color: var(--primary);
-            border-color: var(--primary);
-            box-shadow: 0 0 28px rgba(158, 27, 50, 0.55);
-        }
-
-        .btn-load--ghost {
-            background: rgba(255, 255, 255, 0.05);
-            color: #ffffff;
-            border-color: rgba(255, 255, 255, 0.3);
-            backdrop-filter: blur(10px);
-        }
-
-        .btn-load--ghost:hover {
-            background: #ffffff;
-            color: #000000;
-            border-color: #ffffff;
-        }
 
         .btn-load--white {
             background: #ffffff;
             color: #000000;
             border-color: #000000;
-            box-shadow: var(--extrude-s);
+            box-shadow: var(--ld-shadow-s);
         }
 
         .btn-load--white:hover {
@@ -863,25 +753,13 @@
             border-color: #ffffff;
         }
 
-        .btn-load__arrow {
-            display: grid;
-            place-items: center;
-            width: 1.15em;
-            height: 1.15em;
-            transition: transform 0.45s var(--out);
+        /* HERO SECTION */
+        .ld-hero {
+            padding-top: var(--ld-frame);
         }
 
-        .btn-load:hover .btn-load__arrow { transform: translateX(4px); }
-
-        /* ==========================================================================
-           HERO SECTION (Clean, Uncracked, No Video, No Marquee, No Music Wheel)
-           ========================================================================== */
-        .hero {
-            padding-top: var(--frame);
-        }
-
-        .hero__panel {
-            min-height: calc(100svh - var(--frame) * 2);
+        .ld-hero__box {
+            min-height: calc(100svh - var(--ld-frame) * 2);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -889,7 +767,7 @@
             border: 1.5px solid rgba(255, 255, 255, 0.14);
         }
 
-        .hero__stage {
+        .ld-hero__stage {
             flex: 1;
             position: relative;
             z-index: 2;
@@ -915,7 +793,7 @@
             50% { opacity: 0.45; box-shadow: 0 0 12px 4px rgba(158, 27, 50, 0.4); }
         }
 
-        .hero__triptych {
+        .ld-hero__triptych {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
@@ -923,8 +801,8 @@
             gap: clamp(10px, 2vw, 24px);
         }
 
-        .hero__step-word {
-            font-family: var(--syne);
+        .ld-hero__step {
+            font-family: var(--ld-font-syne);
             font-weight: 800;
             font-size: clamp(14px, 1.9vw, 24px);
             letter-spacing: 0.28em;
@@ -935,7 +813,7 @@
             gap: clamp(10px, 2vw, 24px);
         }
 
-        .hero__step-sep {
+        .ld-hero__sep {
             width: 6px;
             height: 6px;
             background: var(--primary);
@@ -943,18 +821,18 @@
             display: inline-block;
         }
 
-        /* Giant Kinetic Wordmark — outer span GSAP-animated, inner span CSS-hoverable (no conflict!) */
-        .hero__wm-mask {
+        
+        .ld-hero__wm-mask {
             overflow: hidden;
             padding: 48px 56px;
             margin: -48px -56px;
         }
 
-        .hero__wm {
+        .ld-hero__wm {
             display: inline-flex;
             align-items: baseline;
             justify-content: center;
-            font-family: var(--display);
+            font-family: var(--ld-font-display);
             font-weight: 900;
             font-size: clamp(72px, 15.5vw, 232px);
             line-height: 0.86;
@@ -964,53 +842,46 @@
             cursor: default;
         }
 
-        .hero__letter {
+        .ld-hero__letter {
             display: inline-block;
             will-change: transform, opacity;
         }
 
-        .hero__letter-in {
+        .ld-hero__letter-in {
             display: inline-block;
             color: transparent;
             -webkit-text-stroke: 2px rgba(255, 255, 255, 0.88);
-            transition: color 0.3s var(--out), -webkit-text-stroke 0.3s var(--out), transform 0.4s var(--spring), text-shadow 0.3s;
+            transition: color 0.3s var(--ld-out), -webkit-text-stroke 0.3s var(--ld-out), transform 0.4s var(--ld-spring), text-shadow 0.3s;
         }
 
-        .hero__letter:hover .hero__letter-in {
+        .ld-hero__letter:hover .ld-hero__letter-in {
             color: #ffffff;
             -webkit-text-stroke: 2px #ffffff;
             text-shadow: 0 0 36px rgba(158, 27, 50, 0.65);
             transform: translateY(-6px) scale(1.04);
         }
 
-        .hero__letter--accent .hero__letter-in {
+        .ld-hero__letter--accent .ld-hero__letter-in {
             color: var(--primary);
             -webkit-text-stroke: 2px var(--primary);
             text-shadow: 0 0 42px rgba(158, 27, 50, 0.55);
         }
 
-        .hero__letter--accent:hover .hero__letter-in {
+        .ld-hero__letter--accent:hover .ld-hero__letter-in {
             color: #ffffff;
             -webkit-text-stroke: 2px var(--primary);
         }
 
-        .hero__sub {
+        .ld-hero__sub {
             max-width: 92vw;
-            font-family: var(--mono);
+            font-family: var(--ld-font-mono);
             font-size: clamp(13px, 1.1vw, 15px);
             color: var(--text-secondary);
             line-height: 1.65;
         }
 
-        .hero__cta {
-            display: flex;
-            gap: 14px;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        /* Architectural Bottom Pillar Bar inside Hero (Replaces Music Wheel & Equalizer Card) */
-        .hero__pillars {
+        
+        .ld-hero__pillars {
             position: relative;
             z-index: 2;
             display: grid;
@@ -1020,14 +891,14 @@
             backdrop-filter: blur(12px);
         }
 
-        .hero__pillar {
+        .ld-hero__pillar {
             padding: 18px 22px;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 10px;
             border-right: 1px solid rgba(255, 255, 255, 0.08);
-            font-family: var(--mono);
+            font-family: var(--ld-font-mono);
             font-size: 12px;
             font-weight: 700;
             letter-spacing: 0.14em;
@@ -1036,13 +907,11 @@
             transition: background 0.3s, color 0.3s;
         }
 
-        .hero__pillar:last-child { border-right: 0; }
-        .hero__pillar:hover { background: rgba(158, 27, 50, 0.1); color: #ffffff; }
-        .hero__pillar-dot { width: 6px; height: 6px; background: var(--primary); transform: rotate(45deg); }
+        .ld-hero__pillar:last-child { border-right: 0; }
+        .ld-hero__pillar:hover { background: rgba(158, 27, 50, 0.1); color: #ffffff; }
+        .ld-hero__dot { width: 6px; height: 6px; background: var(--primary); transform: rotate(45deg); }
 
-        /* ==========================================================================
-           ABOUT SECTION: "THE DNA" + 3D TILTING "WHAT'S NEXT" CONSOLE
-           ========================================================================== */
+        /* ABOUT SECTION */
         .about__panel {
             padding: clamp(68px, 8vw, 120px) 0;
         }
@@ -1078,7 +947,7 @@
         .dna-card {
             background: linear-gradient(180deg, #131317 0%, #0b0b0e 100%);
             border: 1.5px solid rgba(255, 255, 255, 0.12);
-            border-radius: var(--r-l);
+            border-radius: var(--ld-r-l);
             padding: 36px 30px;
             display: flex;
             flex-direction: column;
@@ -1088,7 +957,7 @@
                 0 22px 54px rgba(0, 0, 0, 0.65);
             position: relative;
             overflow: hidden;
-            transition: transform var(--hover), border-color 0.35s, box-shadow 0.35s, background 0.35s;
+            transition: transform var(--ld-hover), border-color 0.35s, box-shadow 0.35s, background 0.35s;
         }
 
         .dna-card::after {
@@ -1141,7 +1010,7 @@
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            font-family: var(--mono);
+            font-family: var(--ld-font-mono);
             font-size: 11px;
             font-weight: 700;
             letter-spacing: 0.14em;
@@ -1151,7 +1020,7 @@
         }
 
         .dna-card h3 {
-            font-family: var(--syne);
+            font-family: var(--ld-font-syne);
             font-size: clamp(24px, 2vw, 30px);
             font-weight: 800;
             margin-bottom: 14px;
@@ -1187,7 +1056,7 @@
             font-size: 14px;
             font-weight: 600;
             color: #ffffff;
-            transition: transform 0.3s var(--spring), border-color 0.3s;
+            transition: transform 0.3s var(--ld-spring), border-color 0.3s;
         }
 
         .dna-card:hover .dna-list li { border-color: rgba(158, 27, 50, 0.45); }
@@ -1213,13 +1082,13 @@
             align-items: baseline;
             justify-content: space-between;
             box-shadow: 4px 5px 0 rgba(0, 0, 0, 0.35);
-            transition: transform 0.35s var(--spring);
+            transition: transform 0.35s var(--ld-spring);
         }
 
         .dna-card--highlight:hover .dna-stat-box { transform: scale(1.03); }
 
         .dna-stat-val {
-            font-family: var(--display);
+            font-family: var(--ld-font-display);
             font-size: 46px;
             font-weight: 900;
             line-height: 0.9;
@@ -1228,14 +1097,14 @@
         }
 
         .dna-stat-lbl {
-            font-family: var(--mono);
+            font-family: var(--ld-font-mono);
             font-size: 12px;
             font-weight: 700;
             letter-spacing: 0.14em;
             text-transform: uppercase;
         }
 
-        /* 3D Tilting "What's Next" Terminal */
+        
         .future-stage-wrap {
             margin-top: 36px;
             perspective: 1400px;
@@ -1244,7 +1113,7 @@
         .future-stage {
             background: #0c0c0c;
             border: 2px solid rgba(255, 255, 255, 0.18);
-            border-radius: var(--r-l);
+            border-radius: var(--ld-r-l);
             padding: clamp(32px, 5vw, 56px);
             position: relative;
             overflow: hidden;
@@ -1252,14 +1121,14 @@
             grid-template-columns: 1.2fr 0.8fr;
             gap: 32px;
             align-items: center;
-            box-shadow: var(--extrude-l);
+            box-shadow: var(--ld-shadow-l);
             transform-style: preserve-3d;
             transition: border-color 0.4s, box-shadow 0.4s;
         }
 
         .future-stage:hover {
             border-color: var(--primary);
-            box-shadow: 0 0 50px rgba(158, 27, 50, 0.25), var(--extrude-l);
+            box-shadow: 0 0 50px rgba(158, 27, 50, 0.25), var(--ld-shadow-l);
         }
 
         .future-grid-bg {
@@ -1275,7 +1144,7 @@
         .future-content { position: relative; z-index: 2; }
 
         .future-title {
-            font-family: var(--stencil);
+            font-family: var(--ld-font-stencil);
             font-size: clamp(30px, 3.6vw, 48px);
             text-transform: uppercase;
             letter-spacing: 0.04em;
@@ -1328,7 +1197,7 @@
             border: 1.5px solid var(--primary);
             color: var(--primary);
             border-radius: 8px;
-            font-family: var(--mono);
+            font-family: var(--ld-font-mono);
             font-size: 12px;
             font-weight: 700;
             letter-spacing: 0.1em;
@@ -1355,10 +1224,10 @@
             padding: 14px 22px;
             border-radius: 999px;
             border: 2.5px solid #000000;
-            font-family: var(--syne);
+            font-family: var(--ld-font-syne);
             font-weight: 700;
             font-size: 14px;
-            box-shadow: var(--extrude-s);
+            box-shadow: var(--ld-shadow-s);
             white-space: nowrap;
             cursor: default;
             will-change: transform;
@@ -1382,15 +1251,12 @@
             50% { transform: translateY(-8px) rotate(-3.5deg); }
         }
 
-        /* ==========================================================================
-           CAPABILITIES / SERVICES: UNIFIED GLASS FRONTS -> INVERTED WHITE SPEC BACKS
-           (Flipped card NEVER matches nearby unflipped card color!)
-           ========================================================================== */
-        .svc__panel {
+        /* CAPABILITIES / SERVICES */
+        .cap-box {
             padding: clamp(68px, 8.5vw, 120px) 0 clamp(56px, 7vw, 96px);
         }
 
-        .svc__head {
+        .cap-head {
             display: grid;
             grid-template-columns: 1.25fr 0.85fr;
             gap: 36px;
@@ -1398,13 +1264,13 @@
             margin-bottom: 40px;
         }
 
-        .svc__side p {
+        .cap-side p {
             color: var(--text-secondary);
             max-width: 440px;
             margin-bottom: 22px;
         }
 
-        .svc__controls {
+        .cap-controls {
             display: flex;
             align-items: center;
             gap: 14px;
@@ -1421,7 +1287,7 @@
             color: #ffffff;
             display: grid;
             place-items: center;
-            transition: transform var(--hover), border-color 0.25s, background 0.25s;
+            transition: transform var(--ld-hover), border-color 0.25s, background 0.25s;
         }
 
         .rail-nav-btn:hover {
@@ -1430,7 +1296,7 @@
             transform: scale(1.1);
         }
 
-        .svc__rail {
+        .cap-rail {
             display: flex;
             gap: 26px;
             overflow-x: auto;
@@ -1441,92 +1307,92 @@
             -webkit-overflow-scrolling: touch;
         }
 
-        .svc__rail::-webkit-scrollbar { display: none; }
-        .svc__rail.is-drag { cursor: grabbing; }
+        .cap-rail::-webkit-scrollbar { display: none; }
+        .cap-rail.is-dragging { cursor: grabbing; }
         .svc__spacer { flex: 0 0 12px; }
-        .sc-slot { flex: 0 0 clamp(290px, 28vw, 390px); }
+        .cap-slot { flex: 0 0 clamp(290px, 28vw, 390px); }
 
-        .sc {
+        .cap-card {
             display: block;
             width: 100%;
             aspect-ratio: 4 / 5;
             perspective: 1200px;
-            rotate: var(--t, 0deg);
+            rotate: var(--ld-tilt, 0deg);
             text-align: left;
-            transition: rotate 0.55s var(--out), scale var(--hover);
+            transition: rotate 0.55s var(--ld-out), scale var(--ld-hover);
         }
 
-        .sc:hover { rotate: 0deg; scale: 1.045; }
+        .cap-card:hover { rotate: 0deg; scale: 1.045; }
 
-        .sc__in {
+        .cap-card__in {
             position: relative;
             display: block;
             width: 100%;
             height: 100%;
             transform-style: preserve-3d;
-            transition: transform 0.8s var(--spring);
+            transition: transform 0.8s var(--ld-spring);
         }
 
-        .sc.is-flipped .sc__in { transform: rotateY(180deg); }
+        .cap-card.is-turned .cap-card__in { transform: rotateY(180deg); }
 
-        .sc__front, .sc__back {
+        .cap-card__front, .cap-card__back {
             position: absolute;
             inset: 0;
             backface-visibility: hidden;
-            border-radius: var(--r-l);
+            border-radius: var(--ld-r-l);
             padding: 28px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            box-shadow: var(--extrude-m);
+            box-shadow: var(--ld-shadow-m);
         }
 
-        /* Unflipped Front: Alternating Charcoal Grey (odd) & Crisp White (even) */
-        .sc__front {
+        
+        .cap-card__front {
             background: #1c1c1e;
             color: #ffffff;
             border: 2.5px solid rgba(255, 255, 255, 0.22);
             transition: border-color 0.3s;
         }
 
-        .sc-slot:nth-child(even) .sc__front {
+        .cap-slot:nth-child(even) .cap-card__front {
             background: #f4f4f5;
             color: #0a0a0a;
             border-color: #000000;
         }
 
-        .sc-slot:nth-child(even) .sc__brief {
+        .cap-slot:nth-child(even) .cap-card__brief {
             color: #3f3f46;
         }
 
-        .sc-slot:nth-child(even) .sc__meta {
+        .cap-slot:nth-child(even) .cap-card__meta {
             background: #0a0a0a;
             color: #ffffff;
             border-color: #000000;
         }
 
-        .sc:hover .sc__front {
+        .cap-card:hover .cap-card__front {
             border-color: var(--primary);
         }
 
-        .sc__top {
+        .cap-card__top {
             display: flex;
             align-items: center;
             justify-content: space-between;
         }
 
-        .sc__index {
+        .cap-card__idx {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            font-family: var(--mono);
+            font-family: var(--ld-font-mono);
             font-size: 11px;
             font-weight: 700;
             letter-spacing: 0.14em;
             color: var(--primary);
         }
 
-        .sc__icon {
+        .cap-card__icon {
             width: 64px;
             height: 64px;
             border-radius: 18px;
@@ -1536,15 +1402,15 @@
             box-shadow: 4px 5px 0 #000000;
             display: grid;
             place-items: center;
-            transition: transform var(--hover);
+            transition: transform var(--ld-hover);
         }
 
-        .sc:hover .sc__icon { transform: rotate(-8deg) scale(1.1); }
-        .sc__icon svg { width: 32px; height: 32px; }
+        .cap-card:hover .cap-card__icon { transform: rotate(-8deg) scale(1.1); }
+        .cap-card__icon svg { width: 32px; height: 32px; }
 
-        .sc__title {
+        .cap-card__title {
             display: block;
-            font-family: var(--display);
+            font-family: var(--ld-font-display);
             font-weight: 900;
             font-size: clamp(34px, 3vw, 44px);
             line-height: 0.94;
@@ -1552,14 +1418,14 @@
             margin: 18px 0 12px;
         }
 
-        .sc__brief {
+        .cap-card__brief {
             display: block;
             font-size: 14px;
             line-height: 1.55;
             color: var(--text-secondary);
         }
 
-        .sc__meta {
+        .cap-card__meta {
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -1570,18 +1436,18 @@
             background: rgba(0, 0, 0, 0.65);
             color: #ffffff;
             border: 1.5px solid rgba(255, 255, 255, 0.16);
-            font-family: var(--mono);
+            font-family: var(--ld-font-mono);
             font-size: 11px;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.1em;
-            transition: transform var(--hover), border-color 0.3s;
+            transition: transform var(--ld-hover), border-color 0.3s;
         }
 
-        .sc:hover .sc__meta { transform: scale(1.02); border-color: var(--primary); }
+        .cap-card:hover .cap-card__meta { transform: scale(1.02); border-color: var(--primary); }
 
-        /* Flipped Back: Deep Vermilion Blueprint (Distinct from both Grey & White fronts!) */
-        .sc__back {
+        
+        .cap-card__back {
             transform: rotateY(180deg);
             background: linear-gradient(155deg, #FF3B00 0%, #B81D00 100%);
             color: #ffffff;
@@ -1592,7 +1458,7 @@
 
         .sc__back-title {
             display: block;
-            font-family: var(--display);
+            font-family: var(--ld-font-display);
             font-size: clamp(34px, 3vw, 44px);
             font-weight: 900;
             line-height: 0.94;
@@ -1608,14 +1474,14 @@
             color: #ffffff;
         }
 
-        .sc__back-foot {
+        .cap-card__foot {
             width: 100%;
             display: flex;
             justify-content: space-between;
             align-items: center;
             padding-top: 14px;
             border-top: 2px solid rgba(0, 0, 0, 0.25);
-            font-family: var(--mono);
+            font-family: var(--ld-font-mono);
             font-size: 11px;
             font-weight: 700;
             color: #000000;
@@ -1624,22 +1490,22 @@
         /* ==========================================================================
            PLAYBOOK: STICKY STACKING CARDS + REDESIGNED VECTOR ILLUSTRATIONS
            ========================================================================== */
-        .how__panel {
+        .pb-box {
             padding: clamp(68px, 8.5vw, 120px) 0;
             overflow: visible;
         }
 
-        .how__head { margin-bottom: 48px; }
-        .how__stack { display: flex; flex-direction: column; gap: 36px; }
+        .pb-head { margin-bottom: 48px; }
+        .pb-stack { display: flex; flex-direction: column; gap: 36px; }
 
-        .how__card {
+        .pb-card {
             position: sticky;
             min-height: min(70vh, 580px);
-            background: var(--c, #141414);
-            color: var(--fg, #ffffff);
-            border: 2.5px solid var(--bc, rgba(255, 255, 255, 0.2));
-            border-radius: var(--r-xl);
-            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.72), var(--extrude-m);
+            background: var(--ld-card-bg, #141414);
+            color: var(--ld-card-fg, #ffffff);
+            border: 2.5px solid var(--ld-card-bc, rgba(255, 255, 255, 0.2));
+            border-radius: var(--ld-r-xl);
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.72), var(--ld-shadow-m);
             display: grid;
             grid-template-columns: 1.05fr 0.95fr;
             align-items: center;
@@ -1649,8 +1515,8 @@
             will-change: transform;
         }
 
-        .how__n {
-            font-family: var(--display);
+        .pb-num {
+            font-family: var(--ld-font-display);
             font-size: 26px;
             font-weight: 900;
             display: inline-block;
@@ -1659,8 +1525,8 @@
             border-radius: 999px;
         }
 
-        .how__t {
-            font-family: var(--display);
+        .pb-title {
+            font-family: var(--ld-font-display);
             font-size: clamp(54px, 7.2vw, 114px);
             font-weight: 900;
             line-height: 0.9;
@@ -1668,7 +1534,7 @@
             margin: 22px 0 18px;
         }
 
-        .how__d {
+        .pb-desc {
             max-width: 460px;
             font-size: clamp(16px, 1.25vw, 19px);
             line-height: 1.6;
@@ -1676,15 +1542,15 @@
             opacity: 0.9;
         }
 
-        .how__art { display: grid; place-items: center; }
+        .pb-art { display: grid; place-items: center; }
 
-        .how__art-box {
+        .pb-art-box {
             width: min(360px, 88%);
             aspect-ratio: 1;
             border-radius: 36px;
-            background: var(--artbg, rgba(6, 6, 6, 0.7));
-            border: 2.5px solid var(--artbc, rgba(255, 255, 255, 0.16));
-            box-shadow: var(--extrude-m);
+            background: var(--ld-art-bg, rgba(6, 6, 6, 0.7));
+            border: 2.5px solid var(--ld-art-bc, rgba(255, 255, 255, 0.16));
+            box-shadow: var(--ld-shadow-m);
             display: grid;
             place-items: center;
             padding: 26px;
@@ -1692,14 +1558,12 @@
             overflow: hidden;
         }
 
-        .how__art-box svg {
+        .pb-art-box svg {
             width: 100%;
             height: 100%;
         }
 
-        /* ==========================================================================
-           PROOF OF IMPACT: REDESIGNED ARCHITECTURAL TELEMETRY DASHBOARD
-           ========================================================================== */
+        /* PROOF OF IMPACT */
         .impact__panel {
             padding: clamp(64px, 8vw, 116px) 0;
             background: var(--glass-panel);
@@ -1715,22 +1579,22 @@
             grid-column: span 3;
             background: var(--glass-card-strong);
             border: 2px solid var(--glass-border);
-            border-radius: var(--r-l);
+            border-radius: var(--ld-r-l);
             padding: 30px 26px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             min-height: 290px;
-            box-shadow: var(--extrude-m);
+            box-shadow: var(--ld-shadow-m);
             position: relative;
             overflow: hidden;
-            transition: transform var(--hover), border-color 0.3s, box-shadow 0.3s;
+            transition: transform var(--ld-hover), border-color 0.3s, box-shadow 0.3s;
         }
 
         .impact-tile:hover {
             transform: translateY(-8px);
             border-color: var(--primary);
-            box-shadow: var(--extrude-red);
+            box-shadow: var(--ld-shadow-red);
         }
 
         .impact-tile--hero {
@@ -1763,7 +1627,7 @@
         }
 
         .impact-tile__tag {
-            font-family: var(--mono);
+            font-family: var(--ld-font-mono);
             font-size: 11px;
             font-weight: 700;
             letter-spacing: 0.14em;
@@ -1772,7 +1636,7 @@
         }
 
         .impact-tile__val {
-            font-family: var(--display);
+            font-family: var(--ld-font-display);
             font-weight: 900;
             font-size: clamp(54px, 5.5vw, 88px);
             line-height: 0.88;
@@ -1790,13 +1654,13 @@
         }
 
         .impact-tile__lbl {
-            font-family: var(--syne);
+            font-family: var(--ld-font-syne);
             font-weight: 700;
             font-size: 17px;
         }
 
         .impact-tile__sub {
-            font-family: var(--mono);
+            font-family: var(--ld-font-mono);
             font-size: 12px;
             opacity: 0.75;
             margin-top: 6px;
@@ -1816,9 +1680,7 @@
             margin-top: 0;
         }
 
-        /* ==========================================================================
-           CLIENTS / TESTIMONIALS: EDITORIAL CLIENT SWITCHER + DIRECTIONAL STAGE
-           ========================================================================== */
+        /* CLIENTS / TESTIMONIALS */
         .clients__panel {
             padding: clamp(68px, 8vw, 116px) 0;
         }
@@ -1836,12 +1698,12 @@
             color: var(--text-secondary);
             padding: 10px 18px;
             border-radius: 999px;
-            font-family: var(--text);
+            font-family: var(--ld-font-body);
             font-size: 12px;
             font-weight: 700;
             letter-spacing: 0.06em;
             text-transform: uppercase;
-            transition: transform 0.3s var(--spring), background 0.25s, color 0.25s, border-color 0.25s;
+            transition: transform 0.3s var(--ld-spring), background 0.25s, color 0.25s, border-color 0.25s;
         }
 
         .t-filter-btn:hover {
@@ -1864,7 +1726,7 @@
             align-items: stretch;
         }
 
-        /* Left Vertical Glow-Card Stack (Uberdesigner Beamfall / Flow-Tab-Bar Craft) */
+        
         .clients__roster {
             position: relative;
             display: flex;
@@ -1875,11 +1737,13 @@
             background: #09090b;
             border: 1.5px solid rgba(255, 255, 255, 0.09);
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 24px 50px rgba(0, 0, 0, 0.65);
+            overflow: hidden;
         }
 
         .vstack-rail-glow {
             position: absolute;
-            left: 10px;
+            top: 0;
+            left: 11px;
             width: 3px;
             height: 44px;
             border-radius: 999px;
@@ -1887,7 +1751,7 @@
             box-shadow: 0 0 12px rgba(220, 38, 38, 0.9), 0 0 28px rgba(220, 38, 38, 0.45);
             pointer-events: none;
             z-index: 5;
-            transition: transform 0.52s var(--spring), opacity 0.3s ease;
+            transition: transform 0.52s var(--ld-spring), opacity 0.3s ease;
         }
 
         .vstack-card {
@@ -1905,7 +1769,7 @@
             cursor: pointer;
             overflow: hidden;
             opacity: 0.78;
-            transition: transform 0.44s var(--spring), border-color 0.28s ease, background 0.28s ease, box-shadow 0.28s ease, opacity 0.28s ease;
+            transition: transform 0.44s var(--ld-spring), border-color 0.28s ease, background 0.28s ease, box-shadow 0.28s ease, opacity 0.28s ease;
         }
 
         .vstack-card::after {
@@ -1941,7 +1805,7 @@
         }
 
         .vstack-card__idx {
-            font-family: var(--mono);
+            font-family: var(--ld-font-mono);
             font-size: 11px;
             font-weight: 700;
             letter-spacing: 0.08em;
@@ -1966,7 +1830,7 @@
             flex: none;
             position: relative;
             z-index: 2;
-            transition: transform 0.35s var(--spring), border-color 0.25s, color 0.25s, background 0.25s, box-shadow 0.25s;
+            transition: transform 0.35s var(--ld-spring), border-color 0.25s, color 0.25s, background 0.25s, box-shadow 0.25s;
         }
 
         .vstack-card:hover .vstack-card__arrow {
@@ -1981,32 +1845,6 @@
             color: #ffffff;
             box-shadow: 0 0 14px rgba(220, 38, 38, 0.65);
             transform: translateX(2px);
-        }
-
-        .client-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 14px;
-            padding: 14px 18px;
-            border-radius: 20px;
-            background: #141414;
-            border: 1.5px solid rgba(255, 255, 255, 0.12);
-            text-align: left;
-            transition: transform 0.35s var(--out), border-color 0.3s, background-color 0.3s, box-shadow 0.3s;
-        }
-
-        .client-row:hover {
-            transform: translateX(6px);
-            border-color: rgba(158, 27, 50, 0.55);
-            background: #1a1a1a;
-        }
-
-        .client-row.is-active {
-            background: rgba(158, 27, 50, 0.15);
-            border-color: var(--primary);
-            box-shadow: 5px 6px 0 var(--primary);
-            transform: translateX(8px);
         }
 
         .client-row__left {
@@ -2043,7 +1881,7 @@
         }
 
         .client-row__name {
-            font-family: var(--syne);
+            font-family: var(--ld-font-syne);
             font-weight: 800;
             font-size: 16px;
             color: #ffffff;
@@ -2053,27 +1891,14 @@
         }
 
         .client-row__role {
-            font-family: var(--mono);
+            font-family: var(--ld-font-mono);
             font-size: 11px;
             color: var(--text-muted);
             text-transform: uppercase;
             letter-spacing: 0.06em;
         }
 
-        .client-row__badge {
-            font-family: var(--mono);
-            font-size: 10px;
-            font-weight: 700;
-            color: var(--primary);
-            background: rgba(158, 27, 50, 0.1);
-            border: 1px solid rgba(158, 27, 50, 0.35);
-            border-radius: 999px;
-            padding: 4px 10px;
-            white-space: nowrap;
-            flex: none;
-        }
-
-        /* Right Active Client Spotlight Stage */
+        
         .client-stage-wrap {
             position: relative;
             perspective: 1200px;
@@ -2087,7 +1912,7 @@
                 radial-gradient(85% 52% at 50% 106%, rgba(220, 38, 38, 0.22), transparent 70%),
                 linear-gradient(180deg, #131318 0%, #0b0b0e 100%);
             border: 1.5px solid rgba(220, 38, 38, 0.52);
-            border-radius: var(--r-l);
+            border-radius: var(--ld-r-l);
             box-shadow:
                 inset 0 1.5px 0 rgba(255, 224, 224, 0.26),
                 0 28px 64px rgba(0, 0, 0, 0.78),
@@ -2108,7 +1933,7 @@
             height: 4px;
             background: linear-gradient(90deg, var(--grad-start), var(--grad-end));
             width: 14.28%;
-            transition: width 0.55s var(--out);
+            transition: width 0.55s var(--ld-out);
         }
 
         .client-stage__top {
@@ -2139,7 +1964,7 @@
         .client-stage__logo img { width: 100%; height: 100%; object-fit: cover; }
 
         .client-stage__brand h3 {
-            font-family: var(--syne);
+            font-family: var(--ld-font-syne);
             font-size: clamp(22px, 2.2vw, 30px);
             font-weight: 800;
             line-height: 1.15;
@@ -2147,7 +1972,7 @@
         }
 
         .client-stage__brand span {
-            font-family: var(--mono);
+            font-family: var(--ld-font-mono);
             font-size: 12px;
             letter-spacing: 0.1em;
             text-transform: uppercase;
@@ -2156,7 +1981,7 @@
         }
 
         .client-stage__counter {
-            font-family: var(--mono);
+            font-family: var(--ld-font-mono);
             font-size: 12px;
             font-weight: 700;
             color: var(--text-muted);
@@ -2167,7 +1992,7 @@
 
         .client-stage__metric {
             display: inline-block;
-            font-family: var(--mono);
+            font-family: var(--ld-font-mono);
             font-size: 12px;
             font-weight: 700;
             color: #ffffff;
@@ -2187,7 +2012,7 @@
         }
 
         .client-stage__quote-mark {
-            font-family: var(--display);
+            font-family: var(--ld-font-display);
             font-size: 56px;
             line-height: 0.55;
             color: var(--primary);
@@ -2212,7 +2037,7 @@
         }
 
         .t-read-more-btn {
-            font-family: var(--syne);
+            font-family: var(--ld-font-syne);
             font-size: 14px;
             font-weight: 700;
             color: #ffffff;
@@ -2220,8 +2045,8 @@
             border: 2px solid #000000;
             border-radius: 999px;
             padding: 12px 22px;
-            box-shadow: var(--extrude-s);
-            transition: transform 0.3s var(--spring), background 0.25s, color 0.25s;
+            box-shadow: var(--ld-shadow-s);
+            transition: transform 0.3s var(--ld-spring), background 0.25s, color 0.25s;
         }
 
         .t-read-more-btn:hover {
@@ -2230,9 +2055,7 @@
             transform: translateY(-2px);
         }
 
-        /* ==========================================================================
-           FULL CASE-STUDY MODAL
-           ========================================================================== */
+        /* FULL CASE-STUDY MODAL */
         .modal-overlay {
             position: fixed;
             inset: 0;
@@ -2255,7 +2078,7 @@
             padding: clamp(28px, 4vw, 48px);
             background: rgba(12, 12, 12, 0.94);
             border: 2.5px solid var(--primary);
-            border-radius: var(--r-l);
+            border-radius: var(--ld-r-l);
             box-shadow: 0 30px 90px rgba(0, 0, 0, 0.95), 0 0 45px rgba(158, 27, 50, 0.24);
             position: relative;
             scrollbar-width: none;
@@ -2299,7 +2122,7 @@
             background: #141414;
             display: grid;
             place-items: center;
-            font-family: var(--syne);
+            font-family: var(--ld-font-syne);
             font-weight: 800;
             font-size: 22px;
         }
@@ -2307,7 +2130,7 @@
         .t-modal-avatar-img { width: 100%; height: 100%; object-fit: cover; }
 
         .t-modal-headings h3 {
-            font-family: var(--syne);
+            font-family: var(--ld-font-syne);
             font-size: clamp(22px, 2.5vw, 30px);
             font-weight: 800;
             color: #ffffff;
@@ -2316,7 +2139,7 @@
         }
 
         .t-modal-role {
-            font-family: var(--mono);
+            font-family: var(--ld-font-mono);
             font-size: 12px;
             color: var(--primary);
             letter-spacing: 0.1em;
@@ -2326,7 +2149,7 @@
 
         .t-modal-badges { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
         .t-modal-metric {
-            font-family: var(--mono);
+            font-family: var(--ld-font-mono);
             font-size: 12px;
             font-weight: 700;
             color: #ffffff;
@@ -2337,7 +2160,7 @@
         }
 
         .t-modal-scope {
-            font-family: var(--mono);
+            font-family: var(--ld-font-mono);
             font-size: 12px;
             color: var(--text-secondary);
             background: rgba(255, 255, 255, 0.05);
@@ -2360,23 +2183,10 @@
             gap: 12px;
         }
 
-        .t-modal-author-sign { font-family: var(--syne); font-weight: 700; font-size: 16px; color: #ffffff; }
-
-        .t-verified-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-family: var(--mono);
-            font-size: 12px;
-            color: #4ade80;
-            background: rgba(74, 222, 128, 0.09);
-            border: 1px solid rgba(74, 222, 128, 0.25);
-            padding: 5px 12px;
-            border-radius: 999px;
-        }
+        .t-modal-author-sign { font-family: var(--ld-font-syne); font-weight: 700; font-size: 16px; color: #ffffff; }
 
         /* ==========================================================================
-           CONTACT & STICKY REVEAL FOOTER (NO BALLS)
+           CONTACT & STICKY REVEAL FOOTER
            ========================================================================== */
         .cta__panel {
             padding: clamp(68px, 8vw, 116px) 0;
@@ -2406,20 +2216,20 @@
             background: var(--glass-card);
             border: 2px solid rgba(255, 255, 255, 0.22);
             border-radius: 20px;
-            box-shadow: var(--extrude-s);
+            box-shadow: var(--ld-shadow-s);
             color: #ffffff;
-            transition: transform var(--hover), background 0.3s, border-color 0.3s, box-shadow 0.3s;
+            transition: transform var(--ld-hover), background 0.3s, border-color 0.3s, box-shadow 0.3s;
         }
 
         .contact-btn:hover {
             transform: translateY(-6px) scale(1.03);
             background: #ffffff;
             border-color: #ffffff;
-            box-shadow: var(--extrude-red);
+            box-shadow: var(--ld-shadow-red);
         }
 
         .contact-btn span {
-            font-family: var(--syne);
+            font-family: var(--ld-font-syne);
             font-weight: 800;
             font-size: 15px;
             text-transform: uppercase;
@@ -2436,10 +2246,10 @@
         .map-wrapper {
             width: 100%;
             height: 420px;
-            border-radius: var(--r-l);
+            border-radius: var(--ld-r-l);
             overflow: hidden;
             border: 2px solid rgba(255, 255, 255, 0.16);
-            box-shadow: var(--extrude-l);
+            box-shadow: var(--ld-shadow-l);
         }
 
         .map-wrapper iframe {
@@ -2452,30 +2262,30 @@
         .site-main {
             position: relative;
             z-index: 2;
-            padding-bottom: var(--frame);
+            padding-bottom: var(--ld-frame);
         }
 
-        .ft {
-            --p: 0;
+        .ft-dock {
+            --ld-ft-p: 0;
             position: sticky;
             bottom: 0;
             z-index: 1;
             height: 100vh;
             height: 100svh;
-            padding-top: var(--frame);
-            padding-bottom: var(--frame);
+            padding-top: var(--ld-frame);
+            padding-bottom: var(--ld-frame);
             display: flex;
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.2s linear;
         }
 
-        .ft.is-visible {
+        .ft-dock.is-visible {
             opacity: 1;
             pointer-events: auto;
         }
 
-        .ft__card {
+        .ft-dock__card {
             flex: 1;
             display: flex;
             flex-direction: column;
@@ -2483,23 +2293,23 @@
             background: linear-gradient(150deg, var(--grad-start) 0%, var(--grad-end) 100%);
             color: #ffffff;
             border: 3px solid #000000;
-            border-radius: var(--r-l);
+            border-radius: var(--ld-r-l);
             position: relative;
             overflow: hidden;
             padding: clamp(36px, 5vw, 72px) clamp(24px, 5vw, 84px) clamp(26px, 3vw, 38px);
-            transform: translate3d(0, calc((1 - var(--p)) * 18%), 0);
+            transform: translate3d(0, calc((1 - var(--ld-ft-p)) * 18%), 0);
         }
 
-        .ft.is-static {
+        .ft-dock.is-static {
             position: relative;
             height: auto;
             opacity: 1;
             pointer-events: auto;
         }
 
-        .ft.is-static .ft__card { transform: none; }
+        .ft-dock.is-static .ft-dock__card { transform: none; }
 
-        .ft__grid-bg {
+        .ft-dock__grid {
             position: absolute;
             inset: 0;
             background-image: linear-gradient(rgba(0, 0, 0, 0.06) 1px, transparent 1px),
@@ -2508,7 +2318,7 @@
             pointer-events: none;
         }
 
-        .ft__top {
+        .ft-dock__top {
             display: grid;
             grid-template-columns: 1.35fr 0.95fr;
             gap: 42px;
@@ -2516,14 +2326,14 @@
             z-index: 2;
         }
 
-        .ft__logo-img {
+        .ft-dock__logo {
             height: clamp(54px, 6vw, 82px);
             width: auto;
             filter: brightness(0) invert(1);
         }
 
-        .ft__line {
-            font-family: var(--syne);
+        .ft-dock__line {
+            font-family: var(--ld-font-syne);
             font-weight: 700;
             font-size: clamp(18px, 1.8vw, 25px);
             line-height: 1.35;
@@ -2532,8 +2342,8 @@
             max-width: 480px;
         }
 
-        .ft__mail {
-            font-family: var(--display);
+        .ft-dock__mail {
+            font-family: var(--ld-font-display);
             font-weight: 900;
             font-size: clamp(34px, 4.5vw, 76px);
             line-height: 0.95;
@@ -2541,12 +2351,12 @@
             display: inline-block;
             color: #ffffff;
             text-shadow: 4px 5px 0 #000000;
-            transition: transform var(--hover), color 0.3s;
+            transition: transform var(--ld-hover), color 0.3s;
             transform-origin: 0 50%;
             word-break: break-word;
         }
 
-        .ft__mail:hover {
+        .ft-dock__mail:hover {
             transform: scale(1.04);
             color: #000000;
             text-shadow: 4px 5px 0 #ffffff;
@@ -2554,7 +2364,7 @@
 
         .ft__pills { display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
 
-        .ft__pill {
+        .ft-dock__pill {
             height: 44px;
             padding: 0 20px;
             border: 2px solid #ffffff;
@@ -2563,17 +2373,17 @@
             color: #ffffff;
             display: inline-flex;
             align-items: center;
-            font-family: var(--syne);
+            font-family: var(--ld-font-syne);
             font-weight: 700;
             font-size: 14px;
-            transition: transform var(--hover), background 0.25s, color 0.25s;
+            transition: transform var(--ld-hover), background 0.25s, color 0.25s;
         }
 
-        .ft__pill:hover { background: #000000; color: #ffffff; transform: scale(1.08); }
-        .ft__cols { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; align-content: start; }
+        .ft-dock__pill:hover { background: #000000; color: #ffffff; transform: scale(1.08); }
+        .ft-dock__cols { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; align-content: start; }
 
         .ft__col-label {
-            font-family: var(--mono);
+            font-family: var(--ld-font-mono);
             font-size: 12px;
             font-weight: 700;
             letter-spacing: 0.14em;
@@ -2582,20 +2392,20 @@
             margin-bottom: 14px;
         }
 
-        .ft__link {
+        .ft-dock__link {
             display: block;
-            font-family: var(--syne);
+            font-family: var(--ld-font-syne);
             font-weight: 700;
             font-size: 18px;
             color: #ffffff;
             margin-bottom: 10px;
-            transition: transform var(--hover), color 0.2s;
+            transition: transform var(--ld-hover), color 0.2s;
         }
 
-        .ft__link:hover { transform: translateX(6px); color: #ffffff; }
-        .ft__actions { grid-column: 1 / -1; margin-top: 8px; }
+        .ft-dock__link:hover { transform: translateX(6px); color: #ffffff; }
+        .ft-dock__actions { grid-column: 1 / -1; margin-top: 8px; }
 
-        .ft__bottom {
+        .ft-dock__bottom {
             position: relative;
             z-index: 2;
             padding-top: 22px;
@@ -2608,10 +2418,10 @@
             flex-wrap: wrap;
         }
 
-        .ft__legal { font-family: var(--mono); font-size: 13px; font-weight: 700; color: #ffffff; }
+        .ft__legal { font-family: var(--ld-font-mono); font-size: 13px; font-weight: 700; color: #ffffff; }
 
-        .ft__giant {
-            font-family: var(--display);
+        .ft-dock__giant {
+            font-family: var(--ld-font-display);
             font-weight: 900;
             font-size: clamp(44px, 7vw, 108px);
             line-height: 0.82;
@@ -2621,17 +2431,15 @@
         }
 
 
-        /* ==========================================================================
-           PER-SECTION CURATED RED SHADES
-           ========================================================================== */
-        /* Hero: Electric Signal Red */
+        /* PER-SECTION CURATED RED SHADES */
+        
         #top {
             --sec-accent: #FF2A1F;
             --sec-start: #FF3B30;
             --sec-end: #D91414;
         }
 
-        /* About (The DNA): Deep Crimson / Ruby */
+        
         #about {
             --sec-accent: #C8102E;
             --sec-start: #DC143C;
@@ -2658,7 +2466,7 @@
         #about .dna-list li::before { background: #E82344; }
         #about .dna-card--highlight { background: linear-gradient(155deg, #DC143C 0%, #8B0A20 100%); }
         #about .dna-stat-val { color: #E82344; }
-        #about .future-stage:hover { border-color: #C8102E; box-shadow: 0 0 50px rgba(200, 16, 46, 0.28), var(--extrude-l); }
+        #about .future-stage:hover { border-color: #C8102E; box-shadow: 0 0 50px rgba(200, 16, 46, 0.28), var(--ld-shadow-l); }
         #about .loading-bar-fill { background: linear-gradient(90deg, #DC143C, #8B0A20); box-shadow: 0 0 16px #DC143C; }
         #about .status-badge { border-color: #E82344; color: #E82344; background: rgba(200, 16, 46, 0.14); }
         #about .future-chip--b { background: #C8102E; }
@@ -2680,24 +2488,23 @@
             #about .future-chip { white-space: normal; text-align: center; }
         }
 
-        /* Capabilities (What We Build): Fiery Vermilion */
+        
         #services {
             --sec-accent: #FF3B00;
             --sec-start: #FF4D1A;
             --sec-end: #CC2900;
         }
         #services .eyebrow-label { color: #FF4D1A; border-color: rgba(255, 59, 0, 0.45); background: rgba(255, 59, 0, 0.1); }
-        #services .btn-load--primary { background: linear-gradient(90deg, #FF4D1A, #CC2900); }
-        #services .sc:hover .sc__front, #services .sc:hover .sc__meta { border-color: #FF3B00; }
-        #services .sc__index { color: #FF4D1A; }
-        #services .sc__icon { background: linear-gradient(135deg, #FF4D1A, #CC2900); }
-        #services .sc__back { border-color: #000000; box-shadow: 8px 10px 0 #000000; }
-        #services .sc__back .eyebrow-label--dark { color: #000000; border-color: rgba(0, 0, 0, 0.35); background: rgba(0, 0, 0, 0.1); }
-        #services .sc__back-foot { color: #000000; }
+        #services .cap-card:hover .cap-card__front, #services .cap-card:hover .cap-card__meta { border-color: #FF3B00; }
+        #services .cap-card__idx { color: #FF4D1A; }
+        #services .cap-card__icon { background: linear-gradient(135deg, #FF4D1A, #CC2900); }
+        #services .cap-card__back { border-color: #000000; box-shadow: 8px 10px 0 #000000; }
+        #services .cap-card__back .eyebrow-label--dark { color: #000000; border-color: rgba(0, 0, 0, 0.35); background: rgba(0, 0, 0, 0.1); }
+        #services .cap-card__foot { color: #000000; }
         #services .rail-nav-btn:hover { background: #FF3B00; border-color: #FF3B00; }
 
-        /* Capabilities refresh: editorial service rail inspired by Uberdesign's dark glass UI library. */
-        #services .svc__panel {
+        
+        #services .cap-box {
             position: relative;
             overflow: hidden;
             background:
@@ -2705,17 +2512,17 @@
                 linear-gradient(145deg, rgba(18, 18, 18, 0.97), rgba(5, 5, 5, 0.98));
             border-color: rgba(255, 255, 255, 0.12);
         }
-        #services .svc__head { align-items: end; gap: clamp(24px, 5vw, 72px); }
-        #services .svc__head h2 { letter-spacing: -0.035em; }
-        #services .svc__side { max-width: 440px; }
-        #services .svc__rail {
+        #services .cap-head { align-items: end; gap: clamp(24px, 5vw, 72px); }
+        #services .cap-head h2 { letter-spacing: -0.035em; }
+        #services .cap-side { max-width: 440px; }
+        #services .cap-rail {
             gap: clamp(14px, 2vw, 26px);
             padding: 26px clamp(20px, 4vw, 58px) 42px;
             scroll-padding-inline: clamp(20px, 4vw, 58px);
         }
-        #services .sc-slot { flex-basis: clamp(290px, 27vw, 360px); }
-        #services .sc { --t: 0deg !important; }
-        #services .sc__front {
+        #services .cap-slot { flex-basis: clamp(290px, 27vw, 360px); }
+        #services .cap-card { --ld-tilt: 0deg !important; }
+        #services .cap-card__front {
             min-height: 340px;
             padding: clamp(24px, 3vw, 38px);
             border-radius: 18px;
@@ -2723,92 +2530,72 @@
             box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 18px 50px rgba(0,0,0,.28);
             transition: transform .45s cubic-bezier(.22,1,.36,1), border-color .35s ease, box-shadow .35s ease;
         }
-        #services .sc-slot:nth-child(odd) .sc__front {
+        #services .cap-slot:nth-child(odd) .cap-card__front {
             background: linear-gradient(155deg, #1c1c1c, #0a0a0a);
             color: #fff;
         }
-        #services .sc-slot:nth-child(odd) .sc__title,
-        #services .sc-slot:nth-child(odd) .sc__index { color: #fff; }
-        #services .sc-slot:nth-child(odd) .sc__brief,
-        #services .sc-slot:nth-child(odd) .sc__meta { color: #b8b8b8; }
-        #services .sc-slot:nth-child(even) .sc__front {
+        #services .cap-slot:nth-child(odd) .cap-card__title,
+        #services .cap-slot:nth-child(odd) .cap-card__idx { color: #fff; }
+        #services .cap-slot:nth-child(odd) .cap-card__brief,
+        #services .cap-slot:nth-child(odd) .cap-card__meta { color: #b8b8b8; }
+        #services .cap-slot:nth-child(even) .cap-card__front {
             background: linear-gradient(155deg, #fff, #ededed);
             color: #000;
         }
-        #services .sc-slot:nth-child(even) .sc__title,
-        #services .sc-slot:nth-child(even) .sc__index { color: #000; }
-        #services .sc-slot:nth-child(even) .sc__brief,
-        #services .sc-slot:nth-child(even) .sc__meta { color: #000; }
-        #services .sc-slot:nth-child(even) .sc__meta { color: #fff; }
-        #services .sc:hover .sc__front, #services .sc:focus-visible .sc__front {
+        #services .cap-slot:nth-child(even) .cap-card__title,
+        #services .cap-slot:nth-child(even) .cap-card__idx,
+        #services .cap-slot:nth-child(even) .cap-card__brief { color: #000; }
+        #services .cap-slot:nth-child(even) .cap-card__meta { color: #fff; }
+        #services .cap-card:hover .cap-card__front, #services .cap-card:focus-visible .cap-card__front {
             transform: translateY(-8px);
             border-color: rgba(255, 75, 26, .75);
             box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 24px 60px rgba(255,59,0,.12);
         }
-        #services .sc__icon { width: 54px; height: 54px; border-radius: 16px; box-shadow: 0 8px 24px rgba(255,59,0,.25); }
-        #services .sc__title { max-width: 12ch; font-size: clamp(27px, 2.4vw, 36px); line-height: 1.02; }
-        #services .sc__brief { max-width: 31ch; color: #b8b8b8; line-height: 1.65; }
-        #services .sc__meta { border-top-color: rgba(255,255,255,.12); color: #aaa; }
-        #services .sc__back { border-radius: 18px; }
-        @media (max-width: 700px) {
-            #services .svc__head { align-items: start; }
-            #services .svc__rail { padding-inline: 20px; }
-            #services .sc-slot { flex-basis: min(82vw, 340px); }
-            #services .sc__front { min-height: 310px; }
-        }
+        #services .cap-card__icon { width: 54px; height: 54px; border-radius: 16px; box-shadow: 0 8px 24px rgba(255,59,0,.25); }
+        #services .cap-card__title { max-width: 12ch; font-size: clamp(27px, 2.4vw, 36px); line-height: 1.02; }
+        #services .cap-card__brief { max-width: 31ch; color: #b8b8b8; line-height: 1.65; }
+        #services .cap-card__meta { border-top-color: rgba(255,255,255,.12); color: #aaa; }
+        #services .cap-card__back { border-radius: 18px; }
 
-        /* Playbook: Rich Burgundy / Wine (kept as requested) */
-        #playbook {
-            --sec-accent: #800020;
-            --sec-start: #9E1B32;
-            --sec-end: #5C0018;
-        }
+        /* Playbook */
         #playbook .eyebrow-label { color: #C22B46; border-color: rgba(158, 27, 50, 0.5); background: rgba(128, 0, 32, 0.16); }
-        #playbook .btn-load--primary { background: linear-gradient(90deg, #9E1B32, #5C0018); }
-
-        /* Methodology refresh: dark graphite process board with a clear step sequence. */
-        #playbook .how__panel {
+        /* overflow: visible required for position: sticky cards */
+        #playbook .pb-box {
             position: relative;
             overflow: visible;
             background: radial-gradient(ellipse at 85% 12%, rgba(158, 27, 50, .13), transparent 34%), #080808;
         }
-        #playbook .how__head { max-width: 900px; }
-        #playbook .how__stack { gap: 36px; }
-        #playbook .how__card {
+        #playbook .pb-head { max-width: 900px; }
+        #playbook .pb-stack { gap: 36px; }
+        #playbook .pb-card {
             position: sticky;
             min-height: min(70vh, 580px);
             top: var(--stack-top, 96px);
             grid-template-columns: 1fr .8fr;
             border-radius: 24px;
-            border: 2px solid var(--bc, rgba(255,255,255,.18));
-            background: var(--c, #141414);
-            color: var(--fg, #f5f5f5);
+            border: 2px solid var(--ld-card-bc, rgba(255,255,255,.18));
+            background: var(--ld-card-bg, #141414);
+            color: var(--ld-card-fg, #f5f5f5);
             box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 22px 60px rgba(0,0,0,.35);
             padding: clamp(28px, 5vw, 64px);
             transition: border-color .3s ease, transform .4s ease, box-shadow .4s ease;
         }
-        #playbook .how__card:hover { transform: translateY(-5px); border-color: rgba(194,43,70,.7); box-shadow: 0 26px 70px rgba(0,0,0,.45), 0 0 34px rgba(128,0,32,.12); }
-        #playbook .how__n { color: #f26a7d; border-color: rgba(242,106,125,.5); background: rgba(128,0,32,.18); font: 700 12px var(--mono); letter-spacing: .14em; }
-        #playbook .how__t { font-size: clamp(48px, 6vw, 88px); letter-spacing: -.03em; }
-        #playbook .how__d { max-width: 48ch; color: inherit; opacity: 0.82; }
-        #playbook .how__art-box { border-radius: 22px; background: var(--artbg, #0b0b0b); border-color: var(--artbc, rgba(255,255,255,.1)); }
-        #playbook .how__card:nth-child(1) { --stack-top: 96px; }
-        #playbook .how__card:nth-child(2) { --stack-top: 118px; }
-        #playbook .how__card:nth-child(3) { --stack-top: 140px; }
-        #playbook .how__card:nth-child(4) { --stack-top: 162px; }
-        @media (max-width: 700px) {
-            #playbook .how__card { position: relative; top: auto; min-height: auto; grid-template-columns: 1fr; gap: 26px; }
-            #playbook .how__art-box { width: min(100%, 300px); }
-        }
-        @media (max-width: 768px) {
-            #playbook .how__card { position: relative; top: auto; }
-        }
+        #playbook .pb-card:hover { transform: translateY(-5px); border-color: rgba(194,43,70,.7); box-shadow: 0 26px 70px rgba(0,0,0,.45), 0 0 34px rgba(128,0,32,.12); }
+        #playbook .pb-num { color: #f26a7d; border-color: rgba(242,106,125,.5); background: rgba(128,0,32,.18); font: 700 12px var(--ld-font-mono); letter-spacing: .14em; }
+        #playbook .pb-title { font-size: clamp(48px, 6vw, 88px); letter-spacing: -.03em; }
+        #playbook .pb-desc { max-width: 48ch; color: inherit; opacity: 0.82; }
+        #playbook .pb-art-box { border-radius: 22px; background: var(--ld-art-bg, #0b0b0b); border-color: var(--ld-art-bc, rgba(255,255,255,.1)); }
+        #playbook .pb-card:nth-child(1) { --stack-top: 96px; }
+        #playbook .pb-card:nth-child(2) { --stack-top: 118px; }
+        #playbook .pb-card:nth-child(3) { --stack-top: 140px; }
+        #playbook .pb-card:nth-child(4) { --stack-top: 162px; }
 
-        /* Proof of Impact: refined performance dashboard */
+        /* Proof of Impact */
         #impact .impact__panel {
             overflow: hidden;
-            background: radial-gradient(ellipse at 90% 4%, rgba(225,29,72,.13), transparent 34%), linear-gradient(145deg,#101010,#050505);
+            background: radial-gradient(ellipse at 90% 4%, rgba(255, 42, 31, .16), transparent 36%), linear-gradient(145deg,#101010,#050505);
         }
+        #impact .eyebrow-label { color: #FF453A; border-color: rgba(255, 42, 31, 0.5); background: rgba(255, 42, 31, 0.12); }
         #impact .impact-tile {
             border: 1px solid rgba(255,255,255,.13);
             border-radius: 22px;
@@ -2816,48 +2603,26 @@
             box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 18px 42px rgba(0,0,0,.28);
             transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
         }
-        #impact .impact-tile:hover { transform: translateY(-6px); border-color: rgba(244,63,94,.65); box-shadow: 0 24px 54px rgba(0,0,0,.4), 0 0 28px rgba(225,29,72,.12); }
-        #impact .impact-tile--hero { background: linear-gradient(135deg,#9f1239,#4c0b20); border-color: rgba(255,255,255,.24); }
+        #impact .impact-tile:hover { transform: translateY(-6px); border-color: #FF2A1F; box-shadow: 6px 8px 0 #FF2A1F; }
+        #impact .impact-tile--hero { background: linear-gradient(145deg, #FF2A1F 0%, #991B1B 100%); border-color: rgba(255,255,255,.24); }
         #impact .impact-tile--hero:hover { transform: translateY(-8px); border-color: #fff; box-shadow: 8px 10px 0 #fff, 0 24px 60px rgba(0,0,0,.4); }
-        #impact .impact-tile__tag { color: #fb7185; opacity: 1; }
+        #impact .impact-tile__tag { color: #FF554A; opacity: 1; }
         #impact .impact-tile--hero .impact-tile__tag { color: #fff; }
-        #impact .impact-tile__val--accent { color: #fb7185; }
+        #impact .impact-tile__val--accent { color: #FF3B30; }
         #impact .impact-tile__lbl { color: #f2f2f2; }
         #impact .impact-tile__sub { color: #aaa; }
         #impact .impact-tile__viz { opacity: .92; }
-        #clients .clients__panel, #clients .panel {
+
+        /* Clients */
+        #clients .clients__panel, #clients .ld-box {
             background: radial-gradient(ellipse at 90% 4%, rgba(225,29,72,.13), transparent 34%), linear-gradient(145deg,#101010,#050505);
         }
         #clients .client-row__name,
-        #clients .client-stage__brand h3 { font-family: var(--display); }
-
-        /* Proof of Impact: Imperial Carmine / Rose-Red */
-        #impact {
-            --sec-accent: #E11D48;
-            --sec-start: #F43F5E;
-            --sec-end: #9F1239;
-        }
-        #impact .eyebrow-label { color: #F43F5E; border-color: rgba(225, 29, 72, 0.45); background: rgba(225, 29, 72, 0.12); }
-        #impact .impact-tile:hover { border-color: #E11D48; box-shadow: 6px 8px 0 #E11D48; }
-        #impact .impact-tile--hero:hover { border-color: #fff; box-shadow: 8px 10px 0 #fff, 0 24px 60px rgba(0,0,0,.4); }
-        #impact .impact-tile--hero { background: linear-gradient(145deg, #E11D48 0%, #9F1239 100%); }
-        #impact .impact-tile--hero .eyebrow-label--dark { color: #000000; border-color: rgba(0, 0, 0, 0.35); background: rgba(0, 0, 0, 0.12); }
-        #impact .impact-tile__val--accent { color: #F43F5E; }
-
-        /* Clients (What Founders Say): Warm Garnet */
-        #clients {
-            --sec-accent: #B91C1C;
-            --sec-start: #DC2626;
-            --sec-end: #7F1D1D;
-        }
+        #clients .client-stage__brand h3 { font-family: var(--ld-font-display); }
         #clients .eyebrow-label { color: #EF4444; border-color: rgba(220, 38, 38, 0.45); background: rgba(185, 28, 28, 0.12); }
         #clients .t-filter-btn:hover { border-color: #DC2626; }
         #clients .t-filter-btn.active { background: linear-gradient(90deg, #DC2626, #7F1D1D); }
-        #clients .client-row:hover { border-color: rgba(220, 38, 38, 0.55); }
-        #clients .client-row.is-active { background: rgba(185, 28, 28, 0.18); border-color: #DC2626; box-shadow: 5px 6px 0 #DC2626; }
-        #clients .client-row.is-active .client-row__avatar { border-color: #DC2626; }
-        #clients .client-row__badge { color: #F87171; border-color: rgba(220, 38, 38, 0.4); background: rgba(185, 28, 28, 0.14); }
-        #clients .client-stage { border-color: #DC2626; box-shadow: var(--extrude-l), 0 0 42px rgba(220, 38, 38, 0.16); }
+        #clients .client-stage { border-color: #DC2626; box-shadow: var(--ld-shadow-l), 0 0 42px rgba(220, 38, 38, 0.16); }
         #clients .client-stage__progress { background: linear-gradient(90deg, #EF4444, #991B1B); }
         #clients .client-stage__logo { border-color: #DC2626; }
         #clients .client-stage__brand span { color: #F87171; }
@@ -2866,11 +2631,8 @@
         #clients .t-read-more-btn { background: linear-gradient(90deg, #DC2626, #991B1B); }
         #clients .rail-nav-btn:hover { background: #DC2626; border-color: #DC2626; }
 
-        /* Contact: Molten Scarlet */
+        /* Contact */
         #contact .eyebrow-label { color: #FF453A; border-color: rgba(255, 69, 58, 0.45); background: rgba(255, 69, 58, 0.1); }
-        #contact .contact-btn:hover { box-shadow: 6px 8px 0 #FF453A; }
-
-        /* Contact: high-contrast project launch panel */
         #contact .cta__panel {
             position: relative;
             overflow: hidden;
@@ -2887,51 +2649,45 @@
         }
         #contact .contact-btn:hover { transform: translateY(-5px); background: #f5f5f5; border-color: #fff; box-shadow: 0 8px 0 #000, 0 0 26px rgba(255,69,58,.16); }
         #contact .map-wrapper { border: 1px solid rgba(255,255,255,.14); box-shadow: 0 24px 70px rgba(0,0,0,.4); }
-        @media (max-width: 700px) {
-            #contact .cta__header { margin-bottom: 36px; }
-            #contact .contact-grid-buttons { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
-            #contact .contact-btn { min-height: 76px; padding: 18px 12px; }
-        }
 
         /* Sticky Footer: Oxblood to Crimson */
-        #footer .ft__card {
-            background: linear-gradient(150deg, #B91C1C 0%, #6B0F1A 100%);
-        }
-
-        /* Closure: editorial brand finale with clearer navigation and contact hierarchy. */
-        #footer .ft__card {
+        #footer .ft-dock__card {
             border-radius: 30px;
             background: radial-gradient(ellipse at 15% 0%, rgba(255,90,72,.34), transparent 38%), linear-gradient(135deg,#a91d25 0%,#74121d 72%,#510d18 100%);
             box-shadow: 0 -20px 80px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.18);
         }
-        #footer .ft__grid-bg { opacity: .45; background-size: 56px 56px; }
-        #footer .ft__top { grid-template-columns: minmax(0,1.4fr) minmax(320px,.8fr); gap: clamp(40px,8vw,120px); }
-        #footer .ft__brand { max-width: 760px; }
-        #footer .ft__logo-img { height: clamp(58px,6vw,84px); margin-bottom: 12px; }
-        #footer .ft__line { max-width: 540px; font-size: clamp(19px,2vw,27px); }
-        #footer .ft__mail { display: block; width: fit-content; max-width: 100%; font-size: clamp(34px,5vw,78px); letter-spacing: -.025em; }
-        #footer .ft__cols { grid-template-columns: repeat(2,minmax(110px,1fr)); gap: 28px 36px; }
-        #footer .ft__link { width: fit-content; transition: transform .25s ease,color .25s ease; }
-        #footer .ft__link:hover { transform: translateX(5px); color: #ffd9d9; }
-        #footer .ft__actions { grid-column: 1 / -1; }
-        #footer .ft__actions .btn-load { box-shadow: 0 6px 0 #31070d; }
-        #footer .ft__bottom { border-top-color: rgba(0,0,0,.22); }
-        #footer .ft__giant { color: rgba(0,0,0,.17); }
-        @media (max-width: 760px) {
-            #footer .ft__top { grid-template-columns: 1fr; gap: 38px; }
-            #footer .ft__cols { grid-template-columns: repeat(2,minmax(0,1fr)); }
-            #footer .ft__actions { grid-column: 1 / -1; }
-            #footer .ft__mail { overflow-wrap: anywhere; }
-            #footer .ft__bottom { align-items: flex-start; gap: 18px; }
-        }
+        #footer .ft-dock__grid { opacity: .45; background-size: 56px 56px; }
+        #footer .ft-dock__top { grid-template-columns: minmax(0,1.4fr) minmax(320px,.8fr); gap: clamp(40px,8vw,120px); }
+        #footer .ft-dock__brand { max-width: 760px; }
+        #footer .ft-dock__logo { height: clamp(58px,6vw,84px); margin-bottom: 12px; }
+        #footer .ft-dock__line { max-width: 540px; font-size: clamp(19px,2vw,27px); }
+        #footer .ft-dock__mail { display: block; width: fit-content; max-width: 100%; font-size: clamp(34px,5vw,78px); letter-spacing: -.025em; }
+        #footer .ft-dock__cols { grid-template-columns: repeat(2,minmax(110px,1fr)); gap: 28px 36px; }
+        #footer .ft-dock__link { width: fit-content; transition: transform .25s ease,color .25s ease; }
+        #footer .ft-dock__link:hover { transform: translateX(5px); color: #ffd9d9; }
+        #footer .ft-dock__actions { grid-column: 1 / -1; }
+        #footer .ft-dock__actions .btn-load { box-shadow: 0 6px 0 #31070d; }
+        #footer .ft-dock__bottom { border-top-color: rgba(0,0,0,.22); }
+        #footer .ft-dock__giant { color: rgba(0,0,0,.17); }
 
-        /* ==========================================================================
-           RESPONSIVE BREAKPOINTS
-           ========================================================================== */
+        /* RESPONSIVE BREAKPOINTS */
         @media (max-width: 1020px) {
             .impact-tile { grid-column: span 6; }
-            .impact-tile--hero { grid-column: span 12; }
-            .impact-tile--wide { grid-column: span 12; }
+            .impact-tile--hero, .impact-tile--wide { grid-column: span 12; }
+        }
+
+        @media (max-width: 960px) {
+            .section-head-split, .cap-head, .dna-grid, .future-stage, .pb-card, .clients__layout, .ft-dock__top {
+                grid-template-columns: 1fr;
+            }
+            .section-sub-copy { justify-self: start; }
+            .future-chips { align-items: flex-start; }
+            .contact-grid-buttons { grid-template-columns: repeat(2, 1fr); }
+            .pb-card { min-height: auto; }
+            .pb-art-box { width: min(260px, 78%); padding: 20px; }
+            .ld-hero__pillars { grid-template-columns: repeat(2, 1fr); }
+            .ld-hero__pillar:nth-child(2) { border-right: 0; }
+            .ld-hero__pillar:nth-child(1), .ld-hero__pillar:nth-child(2) { border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
         }
 
         @media (max-width: 860px) {
@@ -2939,45 +2695,44 @@
             .gn-mobile-orb { display: grid; }
         }
 
-        @media (max-width: 960px) {
-            .section-head-split,
-            .svc__head,
-            .dna-grid,
-            .future-stage,
-            .how__card,
-            .clients__layout,
-            .ft__top,
-            .menu__inner {
-                grid-template-columns: 1fr;
-            }
-            .section-sub-copy { justify-self: start; }
-            .future-chips { align-items: flex-start; }
-            .menu__emblem { display: none; }
-            .contact-grid-buttons { grid-template-columns: repeat(2, 1fr); }
-            .how__card { min-height: auto; }
-            .how__art-box { width: min(260px, 78%); padding: 20px; }
-            .hero__pillars { grid-template-columns: repeat(2, 1fr); }
-            .hero__pillar:nth-child(2) { border-right: 0; }
-            .hero__pillar:nth-child(1), .hero__pillar:nth-child(2) { border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
-        }
-
         @media (max-width: 768px) {
-            .wrap { width: min(1320px, 100% - 36px); }
-            .hero__stage { padding: 110px 18px 40px; }
+            .ld-wrap { width: min(1320px, 100% - 36px); }
+            .ld-hero__stage { padding: 110px 18px 40px; }
             .impact-tile, .impact-tile--hero, .impact-tile--wide { grid-column: span 12; flex-direction: column; align-items: flex-start; }
             .contact-grid-buttons { grid-template-columns: 1fr; }
             .map-wrapper { height: 280px; }
+            #playbook .pb-card { position: relative; top: auto; }
+        }
+
+        @media (max-width: 760px) {
+            #footer .ft-dock__top { grid-template-columns: 1fr; gap: 38px; }
+            #footer .ft-dock__cols { grid-template-columns: repeat(2,minmax(0,1fr)); }
+            #footer .ft-dock__actions { grid-column: 1 / -1; }
+            #footer .ft-dock__mail { overflow-wrap: anywhere; }
+            #footer .ft-dock__bottom { align-items: flex-start; gap: 18px; }
+        }
+
+        @media (max-width: 700px) {
+            #services .cap-head { align-items: start; }
+            #services .cap-rail { padding-inline: 20px; }
+            #services .cap-slot { flex-basis: min(82vw, 340px); }
+            #services .cap-card__front { min-height: 310px; }
+            #playbook .pb-card { position: relative; top: auto; min-height: auto; grid-template-columns: 1fr; gap: 26px; }
+            #playbook .pb-art-box { width: min(100%, 300px); }
+            #contact .cta__header { margin-bottom: 36px; }
+            #contact .contact-grid-buttons { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+            #contact .contact-btn { min-height: 76px; padding: 18px 12px; }
         }
 
         @media (max-width: 520px) {
             .gn-mobile-orb { width: 50px; height: 50px; padding: 10px; }
-            .hero__wm { font-size: 20.5vw; }
-            .hero__letter-in { -webkit-text-stroke-width: 1.5px; }
-            .hero__step-word { font-size: 11px; letter-spacing: 0.16em; }
-            .sc-slot { flex-basis: 80vw; }
-            .how__card { position: relative !important; top: 0 !important; }
-            .ft__cols { grid-template-columns: 1fr 1fr; }
-            .ft__mail { font-size: 8.5vw; }
+            .ld-hero__wm { font-size: 20.5vw; }
+            .ld-hero__letter-in { -webkit-text-stroke-width: 1.5px; }
+            .ld-hero__step { font-size: 11px; letter-spacing: 0.16em; }
+            .cap-slot { flex-basis: 80vw; }
+            .pb-card { position: relative !important; top: 0 !important; }
+            .ft-dock__cols { grid-template-columns: 1fr 1fr; }
+            .ft-dock__mail { font-size: 8.5vw; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -2992,7 +2747,7 @@
 
 <body>
 
-    <!-- GLOBAL ANIMATED ABSTRACT BACKGROUND (Visible Through Semi-Opaque Cards) -->
+    
     <div class="bg-universe" aria-hidden="true">
         <div class="bg-aura-1"></div>
         <div class="bg-aura-2"></div>
@@ -3002,7 +2757,7 @@
         <div class="bg-spotlight" id="bgSpotlight"></div>
     </div>
 
-    <!-- OPENING PRELOADER: HANDS 'O' -> FULL LOAD LOGO -> DOCKS INTO NAVBAR -->
+    
     <div class="loader-screen" id="loader" aria-hidden="true">
         <div class="intro-logo-stage" id="introLogoStage">
             <div class="intro-hands-o" id="introHandsO">
@@ -3014,7 +2769,7 @@
         </div>
     </div>
 
-    <!-- HORIZONTAL FROSTED-GLASS NAVBAR ('O' HANDS LOGO AT REST -> EQUAL COLUMNS + UNDERLINE) -->
+    
     <header class="gn-wrap" id="glassNavStage">
         <div data-part="halo" class="gn-halo"></div>
         <button type="button" data-part="sheet" class="gn-sheet" aria-label="Menu" aria-expanded="true" aria-controls="glass-nav-items"></button>
@@ -3027,7 +2782,7 @@
         <div data-part="line" class="gn-line"></div>
 
         <nav id="glass-nav-items" data-part="content" class="gn-content" aria-label="Primary navigation">
-            <button type="button" data-part="brand" class="gn-brand" onclick="scrollToId('top')" aria-label="LOAD home">
+            <button type="button" data-part="brand" class="gn-brand" onclick="jumpToSection('top')" aria-label="LOAD home">
                 <img src="img/logo.png" alt="LOAD" id="navTargetLogo">
             </button>
 
@@ -3044,102 +2799,76 @@
         <div data-part="cross" class="gn-cross" style="--angle: -45deg;"></div>
     </header>
 
-    <button type="button" class="gn-mobile-orb" id="mobileGlassOrb" onclick="setMenuOpen(true)" aria-label="Open menu">
+    <button type="button" class="gn-mobile-orb" id="mobileGlassOrb" onclick="toggleDrawer(true)" aria-label="Open menu">
         <img src="img/tab-logo.png" alt="LOAD Menu">
     </button>
 
-    <!-- FULLSCREEN CIRCLE-WIPE MENU (Mobile / Optional Full Overview) -->
-    <div class="menu" id="fullMenu" style="visibility: hidden;" aria-hidden="true" data-lenis-prevent>
-        <div class="menu__grid-bg"></div>
-        <button type="button" class="menu__close" onclick="setMenuOpen(false)">Close ✕</button>
-        <div class="menu__inner">
-            <ul class="menu__list">
-                <li class="menu__pill">
-                    <button type="button" class="menu__pill-in" style="--pc: rgba(20,20,20,0.9); --tc: #ffffff; --bc: rgba(255,255,255,0.22);" onclick="menuNavigate('about')">
-                        <span class="menu__pill-num">01</span> About
-                    </button>
-                </li>
-                <li class="menu__pill">
-                    <button type="button" class="menu__pill-in" style="--pc: #800020; --tc: #000000; --bc: #000000;" onclick="menuNavigate('services')">
-                        <span class="menu__pill-num">02</span> Services
-                    </button>
-                </li>
-                <li class="menu__pill">
-                    <button type="button" class="menu__pill-in" style="--pc: #ffffff; --tc: #000000; --bc: #000000;" onclick="menuNavigate('playbook')">
-                        <span class="menu__pill-num">03</span> Playbook
-                    </button>
-                </li>
-                <li class="menu__pill">
-                    <button type="button" class="menu__pill-in" style="--pc: rgba(24,24,24,0.92); --tc: #ffffff; --bc: #800020;" onclick="menuNavigate('clients')">
-                        <span class="menu__pill-num">04</span> Clients
-                    </button>
-                </li>
-                <li class="menu__pill">
-                    <button type="button" class="menu__pill-in" style="--pc: #5C0018; --tc: #ffffff; --bc: #ffffff;" onclick="menuNavigate('contact')">
-                        <span class="menu__pill-num">05</span> Contact
-                    </button>
-                </li>
-            </ul>
-            <div class="menu__emblem" id="menuEmblem">
-                <div class="menu__emblem-ring"></div>
+    
+    <div class="ld-drawer" id="fullMenu" style="visibility: hidden;" aria-hidden="true" data-lenis-prevent>
+        <div class="ld-drawer__sheet">
+            <div class="ld-drawer__head">
                 <img src="img/logo.png" alt="LOAD">
-                <span>Systematic Brand Acceleration</span>
+                <button type="button" class="ld-drawer__close" onclick="toggleDrawer(false)" aria-label="Close navigation">✕</button>
             </div>
+            <ul class="ld-drawer__list">
+                <li><button type="button" class="ld-drawer__item" onclick="drawerGo('about')"><span>About</span><span class="ld-drawer__num">01</span></button></li>
+                <li><button type="button" class="ld-drawer__item" onclick="drawerGo('services')"><span>Services</span><span class="ld-drawer__num">02</span></button></li>
+                <li><button type="button" class="ld-drawer__item" onclick="drawerGo('playbook')"><span>Playbook</span><span class="ld-drawer__num">03</span></button></li>
+                <li><button type="button" class="ld-drawer__item" onclick="drawerGo('clients')"><span>Clients</span><span class="ld-drawer__num">04</span></button></li>
+                <li><button type="button" class="ld-drawer__item" onclick="drawerGo('contact')"><span>Contact</span><span class="ld-drawer__num">05</span></button></li>
+            </ul>
+            <div class="ld-drawer__foot">LOAD · Building Brands</div>
         </div>
     </div>
 
     <main class="site-main">
 
-        <!-- =====================================================================
-             HERO SECTION (No Video, No Marquees, No Rotating Wheel)
-             ===================================================================== -->
-        <section class="hero frame" id="top">
-            <div class="hero__panel panel">
-                <div class="hero__stage">
-                    <div class="hero__triptych" aria-label="Leverage Optimize Accelerate">
-                        <span class="hero__step-word">
+        <!-- HERO SECTION -->
+        <section class="ld-hero ld-section" id="top">
+            <div class="ld-hero__box ld-box">
+                <div class="ld-hero__stage">
+                    <div class="ld-hero__triptych" aria-label="Leverage Optimize Accelerate">
+                        <span class="ld-hero__step">
                             <span class="hero-step-txt">Leverage</span>
-                            <span class="hero__step-sep" aria-hidden="true"></span>
+                            <span class="ld-hero__sep" aria-hidden="true"></span>
                         </span>
-                        <span class="hero__step-word">
+                        <span class="ld-hero__step">
                             <span class="hero-step-txt">Optimize</span>
-                            <span class="hero__step-sep" aria-hidden="true"></span>
+                            <span class="ld-hero__sep" aria-hidden="true"></span>
                         </span>
-                        <span class="hero__step-word">
+                        <span class="ld-hero__step">
                             <span class="hero-step-txt">Accelerate</span>
                         </span>
                     </div>
 
-                    <div class="hero__wm-mask">
-                        <h1 class="hero__wm" aria-label="DOMINATE">
-                            <span class="hero__letter"><span class="hero__letter-in">D</span></span><span class="hero__letter"><span class="hero__letter-in">O</span></span><span class="hero__letter"><span class="hero__letter-in">M</span></span><span class="hero__letter hero__letter--accent"><span class="hero__letter-in">I</span></span><span class="hero__letter"><span class="hero__letter-in">N</span></span><span class="hero__letter"><span class="hero__letter-in">A</span></span><span class="hero__letter"><span class="hero__letter-in">T</span></span><span class="hero__letter"><span class="hero__letter-in">E</span></span>
+                    <div class="ld-hero__wm-mask">
+                        <h1 class="ld-hero__wm" aria-label="DOMINATE">
+                            <span class="ld-hero__letter"><span class="ld-hero__letter-in">D</span></span><span class="ld-hero__letter"><span class="ld-hero__letter-in">O</span></span><span class="ld-hero__letter"><span class="ld-hero__letter-in">M</span></span><span class="ld-hero__letter ld-hero__letter--accent"><span class="ld-hero__letter-in">I</span></span><span class="ld-hero__letter"><span class="ld-hero__letter-in">N</span></span><span class="ld-hero__letter"><span class="ld-hero__letter-in">A</span></span><span class="ld-hero__letter"><span class="ld-hero__letter-in">T</span></span><span class="ld-hero__letter"><span class="ld-hero__letter-in">E</span></span>
                         </h1>
                     </div>
 
-                    <p class="hero__sub">
+                    <p class="ld-hero__sub">
                         Systematic brand acceleration. From obscurity to authority.
                     </p>
                 </div>
 
-                <div class="hero__pillars">
-                    <div class="hero__pillar"><span class="hero__pillar-dot"></span><span>Strategy</span></div>
-                    <div class="hero__pillar"><span class="hero__pillar-dot"></span><span>Identity</span></div>
-                    <div class="hero__pillar"><span class="hero__pillar-dot"></span><span>Production</span></div>
-                    <div class="hero__pillar"><span class="hero__pillar-dot"></span><span>Influence</span></div>
+                <div class="ld-hero__pillars">
+                    <div class="ld-hero__pillar"><span class="ld-hero__dot"></span><span>Strategy</span></div>
+                    <div class="ld-hero__pillar"><span class="ld-hero__dot"></span><span>Identity</span></div>
+                    <div class="ld-hero__pillar"><span class="ld-hero__dot"></span><span>Production</span></div>
+                    <div class="ld-hero__pillar"><span class="ld-hero__dot"></span><span>Influence</span></div>
                 </div>
             </div>
         </section>
 
-        <!-- =====================================================================
-             ABOUT SECTION: "THE DNA"
-             ===================================================================== -->
-        <section class="frame section-gap" id="about">
-            <div class="panel about__panel">
-                <div class="wrap">
+        <!-- ABOUT SECTION -->
+        <section class="ld-section section-gap" id="about">
+            <div class="ld-box about__panel">
+                <div class="ld-wrap">
                     <header class="section-head-split">
                         <div>
                             <span class="eyebrow-label"><span>01</span><span class="eyebrow-dash"></span><span>About Us</span></span>
-                            <h2 class="display section-mega-title rv-text" data-reveal="The DNA">The DNA</h2>
+                            <h2 class="ld-display section-mega-title ld-reveal" data-reveal="The DNA">The DNA</h2>
                         </div>
                         <p class="section-sub-copy">We don't design for aesthetics alone. We build brands that perform.</p>
                     </header>
@@ -3218,181 +2947,179 @@
             </div>
         </section>
 
-        <!-- =====================================================================
-             CAPABILITIES / SERVICES (Unified Smoked-Glass Fronts -> White Spec Backs)
-             ===================================================================== -->
-        <section class="frame section-gap" id="services">
-            <div class="panel svc__panel">
-                <header class="svc__head wrap">
+        <!-- CAPABILITIES / SERVICES -->
+        <section class="ld-section section-gap" id="services">
+            <div class="ld-box cap-box">
+                <header class="cap-head ld-wrap">
                     <div>
                         <span class="eyebrow-label"><span>02</span><span class="eyebrow-dash"></span><span>Capabilities</span></span>
-                        <h2 class="display section-mega-title rv-text" data-reveal="What We Build">What We Build</h2>
+                        <h2 class="ld-display section-mega-title ld-reveal" data-reveal="What We Build">What We Build</h2>
                     </div>
-                    <div class="svc__side">
+                    <div class="cap-side">
                         <p>Merging storytelling, design, and data to create brands that connect, grow, and endure. Drag the rail or tap any card to inspect its blueprint.</p>
-                        <div class="svc__controls">
-                            <button type="button" class="rail-nav-btn" onclick="nudgeServiceRail(-1)" aria-label="Scroll services left">
+                        <div class="cap-controls">
+                            <button type="button" class="rail-nav-btn" onclick="stepCapabilitiesRail(-1)" aria-label="Scroll services left">
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
                             </button>
-                            <button type="button" class="rail-nav-btn" onclick="nudgeServiceRail(1)" aria-label="Scroll services right">
+                            <button type="button" class="rail-nav-btn" onclick="stepCapabilitiesRail(1)" aria-label="Scroll services right">
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
                             </button>
                         </div>
                     </div>
                 </header>
 
-                <div class="svc__rail" id="servicesRail">
-                    <div class="sc-slot">
-                        <button type="button" class="sc" style="--t: -3.5deg;" onclick="toggleServiceCard(this)">
-                            <span class="sc__in">
-                                <span class="sc__front">
-                                    <span class="sc__top">
-                                        <span class="sc__index"><span>01</span><span class="eyebrow-dash"></span><span>PILLAR</span></span>
-                                        <span class="sc__icon">
+                <div class="cap-rail" id="servicesRail">
+                    <div class="cap-slot">
+                        <button type="button" class="cap-card" style="--ld-tilt: -3.5deg;" onclick="flipCapabilityCard(this)">
+                            <span class="cap-card__in">
+                                <span class="cap-card__front">
+                                    <span class="cap-card__top">
+                                        <span class="cap-card__idx"><span>01</span><span class="eyebrow-dash"></span><span>PILLAR</span></span>
+                                        <span class="cap-card__icon">
                                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg>
                                         </span>
                                     </span>
                                     <span>
-                                        <span class="sc__title">Brand Strategy &amp; Identity</span>
-                                        <span class="sc__brief">Strategy, logos, and messaging that make brands clear and recognizable.</span>
+                                        <span class="cap-card__title">Brand Strategy &amp; Identity</span>
+                                        <span class="cap-card__brief">Strategy, logos, and messaging that make brands clear and recognizable.</span>
                                     </span>
-                                    <span class="sc__meta"><span>Identity</span><span>Flip Blueprint ↻</span></span>
+                                    <span class="cap-card__meta"><span>Identity</span><span>Flip Blueprint ↻</span></span>
                                 </span>
-                                <span class="sc__back">
+                                <span class="cap-card__back">
                                     <span class="eyebrow-label eyebrow-label--dark"><span>01</span><span class="eyebrow-dash"></span><span>Scope</span></span>
                                     <span class="sc__back-title">Brand Strategy &amp; Identity</span>
                                     <span class="sc__back-desc">From strategy to logos and messaging, we define and design brands that are clear, consistent, and recognizable.</span>
-                                    <span class="sc__back-foot"><span>Strategy · Logos · Messaging</span><span>Tap to close</span></span>
+                                    <span class="cap-card__foot"><span>Strategy · Logos · Messaging</span><span>Tap to close</span></span>
                                 </span>
                             </span>
                         </button>
                     </div>
 
-                    <div class="sc-slot">
-                        <button type="button" class="sc" style="--t: 2.5deg;" onclick="toggleServiceCard(this)">
-                            <span class="sc__in">
-                                <span class="sc__front">
-                                    <span class="sc__top">
-                                        <span class="sc__index"><span>02</span><span class="eyebrow-dash"></span><span>PILLAR</span></span>
-                                        <span class="sc__icon">
+                    <div class="cap-slot">
+                        <button type="button" class="cap-card" style="--ld-tilt: 2.5deg;" onclick="flipCapabilityCard(this)">
+                            <span class="cap-card__in">
+                                <span class="cap-card__front">
+                                    <span class="cap-card__top">
+                                        <span class="cap-card__idx"><span>02</span><span class="eyebrow-dash"></span><span>PILLAR</span></span>
+                                        <span class="cap-card__icon">
                                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
                                         </span>
                                     </span>
                                     <span>
-                                        <span class="sc__title">Content &amp; Storytelling</span>
-                                        <span class="sc__brief">High-impact narratives built to resonate and influence digital audiences.</span>
+                                        <span class="cap-card__title">Content &amp; Storytelling</span>
+                                        <span class="cap-card__brief">High-impact narratives built to resonate and influence digital audiences.</span>
                                     </span>
-                                    <span class="sc__meta"><span>Narrative</span><span>Flip Blueprint ↻</span></span>
+                                    <span class="cap-card__meta"><span>Narrative</span><span>Flip Blueprint ↻</span></span>
                                 </span>
-                                <span class="sc__back">
+                                <span class="cap-card__back">
                                     <span class="eyebrow-label eyebrow-label--dark"><span>02</span><span class="eyebrow-dash"></span><span>Scope</span></span>
                                     <span class="sc__back-title">Content &amp; Storytelling</span>
                                     <span class="sc__back-desc">We create and amplify stories that resonate, engage, and influence audiences across digital mediums.</span>
-                                    <span class="sc__back-foot"><span>Storytelling · Amplification</span><span>Tap to close</span></span>
+                                    <span class="cap-card__foot"><span>Storytelling · Amplification</span><span>Tap to close</span></span>
                                 </span>
                             </span>
                         </button>
                     </div>
 
-                    <div class="sc-slot">
-                        <button type="button" class="sc" style="--t: -2deg;" onclick="toggleServiceCard(this)">
-                            <span class="sc__in">
-                                <span class="sc__front">
-                                    <span class="sc__top">
-                                        <span class="sc__index"><span>03</span><span class="eyebrow-dash"></span><span>PILLAR</span></span>
-                                        <span class="sc__icon">
+                    <div class="cap-slot">
+                        <button type="button" class="cap-card" style="--ld-tilt: -2deg;" onclick="flipCapabilityCard(this)">
+                            <span class="cap-card__in">
+                                <span class="cap-card__front">
+                                    <span class="cap-card__top">
+                                        <span class="cap-card__idx"><span>03</span><span class="eyebrow-dash"></span><span>PILLAR</span></span>
+                                        <span class="cap-card__icon">
                                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                                         </span>
                                     </span>
                                     <span>
-                                        <span class="sc__title">Social &amp; Community Growth</span>
-                                        <span class="sc__brief">Turning first followers into loyal communities that grow and stay.</span>
+                                        <span class="cap-card__title">Social &amp; Community Growth</span>
+                                        <span class="cap-card__brief">Turning first followers into loyal communities that grow and stay.</span>
                                     </span>
-                                    <span class="sc__meta"><span>Community</span><span>Flip Blueprint ↻</span></span>
+                                    <span class="cap-card__meta"><span>Community</span><span>Flip Blueprint ↻</span></span>
                                 </span>
-                                <span class="sc__back">
+                                <span class="cap-card__back">
                                     <span class="eyebrow-label eyebrow-label--dark"><span>03</span><span class="eyebrow-dash"></span><span>Scope</span></span>
                                     <span class="sc__back-title">Social &amp; Community Growth</span>
                                     <span class="sc__back-desc">From first followers to loyal audiences, we help brands build communities that grow and stay.</span>
-                                    <span class="sc__back-foot"><span>Retention · Audience Building</span><span>Tap to close</span></span>
+                                    <span class="cap-card__foot"><span>Retention · Audience Building</span><span>Tap to close</span></span>
                                 </span>
                             </span>
                         </button>
                     </div>
 
-                    <div class="sc-slot">
-                        <button type="button" class="sc" style="--t: 3.5deg;" onclick="toggleServiceCard(this)">
-                            <span class="sc__in">
-                                <span class="sc__front">
-                                    <span class="sc__top">
-                                        <span class="sc__index"><span>04</span><span class="eyebrow-dash"></span><span>PILLAR</span></span>
-                                        <span class="sc__icon">
+                    <div class="cap-slot">
+                        <button type="button" class="cap-card" style="--ld-tilt: 3.5deg;" onclick="flipCapabilityCard(this)">
+                            <span class="cap-card__in">
+                                <span class="cap-card__front">
+                                    <span class="cap-card__top">
+                                        <span class="cap-card__idx"><span>04</span><span class="eyebrow-dash"></span><span>PILLAR</span></span>
+                                        <span class="cap-card__icon">
                                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
                                         </span>
                                     </span>
                                     <span>
-                                        <span class="sc__title">Websites &amp; Digital Exp.</span>
-                                        <span class="sc__brief">High-performance websites engineered for clarity and conversion.</span>
+                                        <span class="cap-card__title">Websites &amp; Digital Exp.</span>
+                                        <span class="cap-card__brief">High-performance websites engineered for clarity and conversion.</span>
                                     </span>
-                                    <span class="sc__meta"><span>Digital Web</span><span>Flip Blueprint ↻</span></span>
+                                    <span class="cap-card__meta"><span>Digital Web</span><span>Flip Blueprint ↻</span></span>
                                 </span>
-                                <span class="sc__back">
+                                <span class="cap-card__back">
                                     <span class="eyebrow-label eyebrow-label--dark"><span>04</span><span class="eyebrow-dash"></span><span>Scope</span></span>
                                     <span class="sc__back-title">Websites &amp; Digital Exp.</span>
                                     <span class="sc__back-desc">High-performance websites and digital experiences optimized for clarity, performance, and conversion.</span>
-                                    <span class="sc__back-foot"><span>Clarity · Speed · Conversion</span><span>Tap to close</span></span>
+                                    <span class="cap-card__foot"><span>Clarity · Speed · Conversion</span><span>Tap to close</span></span>
                                 </span>
                             </span>
                         </button>
                     </div>
 
-                    <div class="sc-slot">
-                        <button type="button" class="sc" style="--t: -3deg;" onclick="toggleServiceCard(this)">
-                            <span class="sc__in">
-                                <span class="sc__front">
-                                    <span class="sc__top">
-                                        <span class="sc__index"><span>05</span><span class="eyebrow-dash"></span><span>PILLAR</span></span>
-                                        <span class="sc__icon">
+                    <div class="cap-slot">
+                        <button type="button" class="cap-card" style="--ld-tilt: -3deg;" onclick="flipCapabilityCard(this)">
+                            <span class="cap-card__in">
+                                <span class="cap-card__front">
+                                    <span class="cap-card__top">
+                                        <span class="cap-card__idx"><span>05</span><span class="eyebrow-dash"></span><span>PILLAR</span></span>
+                                        <span class="cap-card__icon">
                                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
                                         </span>
                                     </span>
                                     <span>
-                                        <span class="sc__title">Technical Assistance</span>
-                                        <span class="sc__brief">Comprehensive business automations, software, and system optimizations.</span>
+                                        <span class="cap-card__title">Technical Assistance</span>
+                                        <span class="cap-card__brief">Comprehensive business automations, software, and system optimizations.</span>
                                     </span>
-                                    <span class="sc__meta"><span>Systems</span><span>Flip Blueprint ↻</span></span>
+                                    <span class="cap-card__meta"><span>Systems</span><span>Flip Blueprint ↻</span></span>
                                 </span>
-                                <span class="sc__back">
+                                <span class="cap-card__back">
                                     <span class="eyebrow-label eyebrow-label--dark"><span>05</span><span class="eyebrow-dash"></span><span>Scope</span></span>
                                     <span class="sc__back-title">Technical Assistance</span>
                                     <span class="sc__back-desc">We provide comprehensive technical support for your business, including automations and system optimizations.</span>
-                                    <span class="sc__back-foot"><span>Automations · Optimization</span><span>Tap to close</span></span>
+                                    <span class="cap-card__foot"><span>Automations · Optimization</span><span>Tap to close</span></span>
                                 </span>
                             </span>
                         </button>
                     </div>
 
-                    <div class="sc-slot">
-                        <button type="button" class="sc" style="--t: 2.5deg;" onclick="toggleServiceCard(this)">
-                            <span class="sc__in">
-                                <span class="sc__front">
-                                    <span class="sc__top">
-                                        <span class="sc__index"><span>06</span><span class="eyebrow-dash"></span><span>PILLAR</span></span>
-                                        <span class="sc__icon">
+                    <div class="cap-slot">
+                        <button type="button" class="cap-card" style="--ld-tilt: 2.5deg;" onclick="flipCapabilityCard(this)">
+                            <span class="cap-card__in">
+                                <span class="cap-card__front">
+                                    <span class="cap-card__top">
+                                        <span class="cap-card__idx"><span>06</span><span class="eyebrow-dash"></span><span>PILLAR</span></span>
+                                        <span class="cap-card__icon">
                                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
                                         </span>
                                     </span>
                                     <span>
-                                        <span class="sc__title">Creator Collaborations</span>
-                                        <span class="sc__brief">Strategic creator campaigns expanding reach and authentic authority.</span>
+                                        <span class="cap-card__title">Creator Collaborations</span>
+                                        <span class="cap-card__brief">Strategic creator campaigns expanding reach and authentic authority.</span>
                                     </span>
-                                    <span class="sc__meta"><span>Amplification</span><span>Flip Blueprint ↻</span></span>
+                                    <span class="cap-card__meta"><span>Amplification</span><span>Flip Blueprint ↻</span></span>
                                 </span>
-                                <span class="sc__back">
+                                <span class="cap-card__back">
                                     <span class="eyebrow-label eyebrow-label--dark"><span>06</span><span class="eyebrow-dash"></span><span>Scope</span></span>
                                     <span class="sc__back-title">Creator Collaborations</span>
                                     <span class="sc__back-desc">Strategic campaigns and collaborations that expand your reach and build authentic authority.</span>
-                                    <span class="sc__back-foot"><span>Campaigns · Reach · Authority</span><span>Tap to close</span></span>
+                                    <span class="cap-card__foot"><span>Campaigns · Reach · Authority</span><span>Tap to close</span></span>
                                 </span>
                             </span>
                         </button>
@@ -3403,29 +3130,27 @@
             </div>
         </section>
 
-        <!-- =====================================================================
-             PLAYBOOK: STICKY STACKING CARDS + REDESIGNED VECTOR ILLUSTRATIONS
-             ===================================================================== -->
-        <section class="frame section-gap" id="playbook">
-            <div class="panel panel--visible how__panel">
-                <header class="how__head wrap section-head-split">
+        <!-- PLAYBOOK -->
+        <section class="ld-section section-gap" id="playbook">
+            <div class="ld-box ld-box--visible pb-box">
+                <header class="pb-head ld-wrap section-head-split">
                     <div>
                         <span class="eyebrow-label"><span>03</span><span class="eyebrow-dash"></span><span>Methodology</span></span>
-                        <h2 class="display section-mega-title rv-text" data-reveal="The Playbook">The Playbook</h2>
+                        <h2 class="ld-display section-mega-title ld-reveal" data-reveal="The Playbook">The Playbook</h2>
                     </div>
                     <p class="section-sub-copy">We don't just build brands. We build digital assets using a proven framework.</p>
                 </header>
 
-                <div class="how__stack wrap">
-                    <!-- 01 Leverage: Calibrated Signal Radar & Fulcrum Prism -->
-                    <article class="how__card" style="--c: #141414; --fg: #ffffff; --bc: rgba(255,255,255,0.2); --artbg: #080808; --artbc: var(--primary); top: 96px;">
-                        <div class="how__text">
-                            <span class="how__n">01</span>
-                            <h3 class="how__t">Leverage</h3>
-                            <p class="how__d">We uncover your brand's strengths, audience insights, and digital opportunities to find your unique angle that competitors can't touch.</p>
+                <div class="pb-stack ld-wrap">
+                    
+                    <article class="pb-card" style="--ld-card-bg: #141414; --ld-card-fg: #ffffff; --ld-card-bc: rgba(255,255,255,0.2); --ld-art-bg: #080808; --ld-art-bc: var(--primary); top: 96px;">
+                        <div class="pb-text">
+                            <span class="pb-num">01</span>
+                            <h3 class="pb-title">Leverage</h3>
+                            <p class="pb-desc">We uncover your brand's strengths, audience insights, and digital opportunities to find your unique angle that competitors can't touch.</p>
                         </div>
-                        <div class="how__art">
-                            <div class="how__art-box">
+                        <div class="pb-art">
+                            <div class="pb-art-box">
                                 <svg viewBox="0 0 240 240" fill="none">
                                     <defs>
                                         <linearGradient id="pbGrad1" x1="0" y1="0" x2="240" y2="240" gradientUnits="userSpaceOnUse">
@@ -3433,14 +3158,14 @@
                                             <stop offset="100%" stop-color="#ffffff" stop-opacity="0.4"/>
                                         </linearGradient>
                                     </defs>
-                                    <!-- Precision Target Coordinates -->
+                                    
                                     <circle cx="120" cy="120" r="94" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" stroke-dasharray="5 5"/>
                                     <circle cx="120" cy="120" r="66" stroke="url(#pbGrad1)" stroke-width="2"/>
                                     <line x1="120" y1="16" x2="120" y2="42" stroke="#800020" stroke-width="2.5" stroke-linecap="round"/>
                                     <line x1="120" y1="198" x2="120" y2="224" stroke="#800020" stroke-width="2.5" stroke-linecap="round"/>
                                     <line x1="16" y1="120" x2="42" y2="120" stroke="#800020" stroke-width="2.5" stroke-linecap="round"/>
                                     <line x1="198" y1="120" x2="224" y2="120" stroke="#800020" stroke-width="2.5" stroke-linecap="round"/>
-                                    <!-- Leverage Prism + Focal Beam -->
+                                    
                                     <polygon points="120,62 170,154 70,154" fill="rgba(255,59,0,0.16)" stroke="#800020" stroke-width="4" stroke-linejoin="round"/>
                                     <path d="M36 96 L120 118 L206 72" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
                                     <polygon points="196,62 214,68 202,84" fill="#800020"/>
@@ -3450,15 +3175,15 @@
                         </div>
                     </article>
 
-                    <!-- 02 Optimize: Precision Funnel & System Calibration Matrix -->
-                    <article class="how__card" style="--c: #ffffff; --fg: #050505; --bc: #000000; --artbg: #0b0b0b; --artbc: #000000; top: 118px;">
-                        <div class="how__text">
-                            <span class="how__n">02</span>
-                            <h3 class="how__t">Optimize</h3>
-                            <p class="how__d">We refine brand assets, content, websites, and systems for maximum clarity, performance, and conversion before driving traffic.</p>
+                    
+                    <article class="pb-card" style="--ld-card-bg: #ffffff; --ld-card-fg: #050505; --ld-card-bc: #000000; --ld-art-bg: #0b0b0b; --ld-art-bc: #000000; top: 118px;">
+                        <div class="pb-text">
+                            <span class="pb-num">02</span>
+                            <h3 class="pb-title">Optimize</h3>
+                            <p class="pb-desc">We refine brand assets, content, websites, and systems for maximum clarity, performance, and conversion before driving traffic.</p>
                         </div>
-                        <div class="how__art">
-                            <div class="how__art-box">
+                        <div class="pb-art">
+                            <div class="pb-art-box">
                                 <svg viewBox="0 0 240 240" fill="none">
                                     <defs>
                                         <linearGradient id="pbGrad2" x1="0" y1="0" x2="240" y2="240" gradientUnits="userSpaceOnUse">
@@ -3466,18 +3191,18 @@
                                             <stop offset="100%" stop-color="#800020"/>
                                         </linearGradient>
                                     </defs>
-                                    <!-- Concentric Calibration Reticle -->
+                                    
                                     <circle cx="120" cy="120" r="94" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" stroke-dasharray="5 5"/>
                                     <circle cx="120" cy="120" r="64" stroke="url(#pbGrad2)" stroke-width="2"/>
-                                    <!-- Precision Slider Rails -->
+                                    
                                     <line x1="48" y1="84" x2="192" y2="84" stroke="rgba(255,255,255,0.22)" stroke-width="2.5" stroke-linecap="round"/>
                                     <line x1="48" y1="120" x2="192" y2="120" stroke="rgba(255,255,255,0.35)" stroke-width="2.5" stroke-linecap="round"/>
                                     <line x1="48" y1="156" x2="192" y2="156" stroke="rgba(255,255,255,0.22)" stroke-width="2.5" stroke-linecap="round"/>
-                                    <!-- Active Track Highlights -->
+                                    
                                     <line x1="48" y1="84" x2="148" y2="84" stroke="#800020" stroke-width="4.5" stroke-linecap="round"/>
                                     <line x1="48" y1="120" x2="120" y2="120" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
                                     <line x1="48" y1="156" x2="162" y2="156" stroke="#800020" stroke-width="4.5" stroke-linecap="round"/>
-                                    <!-- Calibration Nodes -->
+                                    
                                     <circle cx="148" cy="84" r="10" fill="#ffffff" stroke="#800020" stroke-width="3.5"/>
                                     <rect x="110" y="110" width="20" height="20" transform="rotate(45 120 120)" fill="#800020" stroke="#ffffff" stroke-width="3"/>
                                     <circle cx="162" cy="156" r="10" fill="#ffffff" stroke="#800020" stroke-width="3.5"/>
@@ -3486,15 +3211,15 @@
                         </div>
                     </article>
 
-                    <!-- 03 Accelerate: Multi-Vector Velocity Trajectory -->
-                    <article class="how__card" style="--c: #800020; --fg: #ffffff; --bc: #000000; --artbg: #080808; --artbc: #000000; top: 140px;">
-                        <div class="how__text">
-                            <span class="how__n">03</span>
-                            <h3 class="how__t">Accelerate</h3>
-                            <p class="how__d">We deploy content, technology, SEO, and strategic campaigns across platforms to drive rapid visibility and initial traction.</p>
+                    
+                    <article class="pb-card" style="--ld-card-bg: #800020; --ld-card-fg: #ffffff; --ld-card-bc: #000000; --ld-art-bg: #080808; --ld-art-bc: #000000; top: 140px;">
+                        <div class="pb-text">
+                            <span class="pb-num">03</span>
+                            <h3 class="pb-title">Accelerate</h3>
+                            <p class="pb-desc">We deploy content, technology, SEO, and strategic campaigns across platforms to drive rapid visibility and initial traction.</p>
                         </div>
-                        <div class="how__art">
-                            <div class="how__art-box">
+                        <div class="pb-art">
+                            <div class="pb-art-box">
                                 <svg viewBox="0 0 240 240" fill="none">
                                     <defs>
                                         <linearGradient id="pbGrad3" x1="40" y1="200" x2="200" y2="40" gradientUnits="userSpaceOnUse">
@@ -3502,40 +3227,40 @@
                                             <stop offset="100%" stop-color="#ffffff"/>
                                         </linearGradient>
                                     </defs>
-                                    <!-- Orbital Velocity Frame -->
+                                    
                                     <circle cx="120" cy="120" r="94" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" stroke-dasharray="5 5"/>
                                     <circle cx="120" cy="120" r="66" stroke="rgba(128,0,32,0.55)" stroke-width="2"/>
-                                    <!-- Diagonal Thrust Axis -->
+                                    
                                     <line x1="44" y1="196" x2="196" y2="44" stroke="rgba(255,255,255,0.22)" stroke-width="2" stroke-dasharray="4 6"/>
-                                    <!-- Triple Kinetic Chevrons -->
+                                    
                                     <polyline points="62,138 102,138 102,178" stroke="rgba(255,255,255,0.35)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
                                     <polyline points="86,102 138,102 138,154" stroke="#800020" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
                                     <polyline points="114,60 180,60 180,126" stroke="url(#pbGrad3)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-                                    <!-- Apex Thrust Core -->
+                                    
                                     <rect x="169" y="49" width="16" height="16" transform="rotate(45 177 57)" fill="#ffffff" stroke="#800020" stroke-width="2.5"/>
                                 </svg>
                             </div>
                         </div>
                     </article>
 
-                    <!-- 04 Dominate: Architectural Authority Crest & Crown Monolith -->
-                    <article class="how__card" style="--c: #0f0f0f; --fg: #ffffff; --bc: var(--primary); --artbg: #800020; --artbc: #000000; top: 162px;">
-                        <div class="how__text">
-                            <span class="how__n">04</span>
-                            <h3 class="how__t">Dominate</h3>
-                            <p class="how__d">We double down on what works, building long-term brand authority, community, and sustainable growth systems.</p>
+                    
+                    <article class="pb-card" style="--ld-card-bg: #0f0f0f; --ld-card-fg: #ffffff; --ld-card-bc: var(--primary); --ld-art-bg: #800020; --ld-art-bc: #000000; top: 162px;">
+                        <div class="pb-text">
+                            <span class="pb-num">04</span>
+                            <h3 class="pb-title">Dominate</h3>
+                            <p class="pb-desc">We double down on what works, building long-term brand authority, community, and sustainable growth systems.</p>
                         </div>
-                        <div class="how__art">
-                            <div class="how__art-box">
+                        <div class="pb-art">
+                            <div class="pb-art-box">
                                 <svg viewBox="0 0 240 240" fill="none">
-                                    <!-- Precision Authority Seal -->
+                                    
                                     <circle cx="120" cy="120" r="94" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" stroke-dasharray="5 5"/>
                                     <circle cx="120" cy="120" r="68" stroke="#000000" stroke-width="3.5"/>
                                     <line x1="120" y1="16" x2="120" y2="38" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
                                     <line x1="120" y1="202" x2="120" y2="224" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
                                     <line x1="16" y1="120" x2="38" y2="120" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
                                     <line x1="202" y1="120" x2="224" y2="120" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
-                                    <!-- Architectural Sovereign Crest -->
+                                    
                                     <polygon points="120,46 142,98 194,120 142,142 120,194 98,142 46,120 98,98" fill="#000000" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round"/>
                                     <polygon points="120,82 136,120 120,158 104,120" fill="#800020" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
                                     <circle cx="120" cy="120" r="6" fill="#ffffff"/>
@@ -3547,22 +3272,20 @@
             </div>
         </section>
 
-        <!-- =====================================================================
-             PROOF OF IMPACT: REDESIGNED ARCHITECTURAL TELEMETRY DASHBOARD
-             ===================================================================== -->
-        <section class="frame section-gap" id="impact">
-            <div class="panel impact__panel">
-                <div class="wrap">
+        <!-- PROOF OF IMPACT -->
+        <section class="ld-section section-gap" id="impact">
+            <div class="ld-box impact__panel">
+                <div class="ld-wrap">
                     <header class="section-head-split">
                         <div>
                             <span class="eyebrow-label"><span>04</span><span class="eyebrow-dash"></span><span>Proof of Impact</span></span>
-                            <h2 class="display section-mega-title rv-text" data-reveal="Real Numbers">Real Numbers</h2>
+                            <h2 class="ld-display section-mega-title ld-reveal" data-reveal="Real Numbers">Real Numbers</h2>
                         </div>
                         <p class="section-sub-copy">Measured in real revenue, pipeline built, and category growth across partner brands.</p>
                     </header>
 
                     <div class="impact__grid">
-                        <!-- Featured Hero Metric: ₹2.36 CR Pipeline Built -->
+                        
                         <article class="impact-tile impact-tile--hero">
                             <div class="impact-tile__top">
                                 <span class="impact-tile__tag">Pipeline Built</span>
@@ -3594,7 +3317,7 @@
                             </svg>
                         </article>
 
-                        <!-- Metric 2: ₹15 LAKH+ Revenue Generated -->
+                        
                         <article class="impact-tile">
                             <div class="impact-tile__top">
                                 <span class="impact-tile__tag">01 · Partner Revenue</span>
@@ -3608,12 +3331,12 @@
                                 <rect x="10" y="46" width="28" height="24" rx="5" fill="rgba(255,255,255,0.14)"/>
                                 <rect x="52" y="34" width="28" height="36" rx="5" fill="rgba(255,255,255,0.28)"/>
                                 <rect x="94" y="22" width="28" height="48" rx="5" fill="rgba(255,255,255,0.52)"/>
-                                <rect x="136" y="10" width="28" height="60" rx="5" fill="#E11D48"/>
+                                <rect x="136" y="10" width="28" height="60" rx="5" fill="#FF2A1F"/>
                                 <rect x="178" y="4" width="28" height="66" rx="5" fill="#ffffff"/>
                             </svg>
                         </article>
 
-                        <!-- Metric 3: 8 FIGURES Scaled -->
+                        
                         <article class="impact-tile">
                             <div class="impact-tile__top">
                                 <span class="impact-tile__tag">02 · 6-Month Scale</span>
@@ -3625,12 +3348,12 @@
                             </div>
                             <svg class="impact-tile__viz" viewBox="0 0 220 74" fill="none" aria-hidden="true">
                                 <line x1="12" y1="62" x2="208" y2="62" stroke="rgba(255,255,255,0.14)" stroke-width="2"/>
-                                <path d="M16 58 C64 56, 118 44, 200 10" stroke="#E11D48" stroke-width="5" stroke-linecap="round"/>
+                                <path d="M16 58 C64 56, 118 44, 200 10" stroke="#FF2A1F" stroke-width="5" stroke-linecap="round"/>
                                 <polyline points="178,10 200,10 200,32" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>
                         </article>
 
-                        <!-- Metric 4: 100% Founder Dedication -->
+                        
                         <article class="impact-tile impact-tile--wide" style="grid-column: span 12;">
                             <div>
                                 <div class="impact-tile__top">
@@ -3641,7 +3364,7 @@
                             </div>
                             <svg class="impact-tile__viz" viewBox="0 0 140 140" fill="none" aria-hidden="true">
                                 <circle cx="70" cy="70" r="54" stroke="rgba(255,255,255,0.12)" stroke-width="10"/>
-                                <circle cx="70" cy="70" r="54" stroke="#E11D48" stroke-width="10" stroke-dasharray="339.29" stroke-dashoffset="0" stroke-linecap="round" transform="rotate(-90 70 70)"/>
+                                <circle cx="70" cy="70" r="54" stroke="#FF2A1F" stroke-width="10" stroke-dasharray="339.29" stroke-dashoffset="0" stroke-linecap="round" transform="rotate(-90 70 70)"/>
                                 <text x="70" y="78" text-anchor="middle" fill="#ffffff" font-family="Big Shoulders Display, sans-serif" font-weight="900" font-size="34">100%</text>
                             </svg>
                         </article>
@@ -3650,21 +3373,19 @@
             </div>
         </section>
 
-        <!-- =====================================================================
-             CLIENTS SECTION: "WHAT FOUNDERS SAY" (Client Roster + Smooth Stage Transition)
-             ===================================================================== -->
-        <section class="frame section-gap" id="clients">
-            <div class="panel clients__panel">
-                <div class="wrap">
+        <!-- CLIENTS SECTION -->
+        <section class="ld-section section-gap" id="clients">
+            <div class="ld-box clients__panel">
+                <div class="ld-wrap">
                     <header class="section-head-split">
                         <div>
                             <span class="eyebrow-label"><span>05</span><span class="eyebrow-dash"></span><span>Clients</span></span>
-                            <h2 class="display section-mega-title rv-text" data-reveal="What Founders Say">What Founders Say</h2>
+                            <h2 class="ld-display section-mega-title ld-reveal" data-reveal="What Founders Say">What Founders Say</h2>
                         </div>
                         <p class="section-sub-copy">From early-stage ventures to 8-figure enterprises — hear directly from the leaders who built, scaled, and dominated with LOAD.</p>
                     </header>
 
-                    <!-- Category Filter Pills -->
+                    
                     <div class="clients__filters" role="tablist" aria-label="Filter client stories">
                         <button type="button" class="t-filter-btn active" onclick="filterClients('all', this)">All Clients (7)</button>
                         <button type="button" class="t-filter-btn" onclick="filterClients('enterprise', this)">Enterprise &amp; Commerce</button>
@@ -3674,10 +3395,10 @@
                     </div>
 
                     <div class="clients__layout">
-                        <!-- Left: Interactive Client Roster Selector -->
+                        
                         <div class="clients__roster" id="clientsRoster"></div>
 
-                        <!-- Right: Featured Client Spotlight Stage with Smooth Directional Transition -->
+                        
                         <div class="client-stage-wrap">
                             <div class="client-stage" id="clientStage">
                                 <div class="client-stage__progress" id="clientStageProgress"></div>
@@ -3689,15 +3410,13 @@
             </div>
         </section>
 
-        <!-- =====================================================================
-             CONTACT SECTION: "READY TO DOMINATE?"
-             ===================================================================== -->
-        <section class="frame section-gap" id="contact">
-            <div class="panel cta__panel">
-                <div class="wrap">
+        <!-- CONTACT SECTION -->
+        <section class="ld-section section-gap" id="contact">
+            <div class="ld-box cta__panel">
+                <div class="ld-wrap">
                     <header class="cta__header">
                         <span class="eyebrow-label"><span>06</span><span class="eyebrow-dash"></span><span>Start A Project</span></span>
-                        <h2 class="display section-mega-title rv-text" data-reveal="Ready to Dominate?">Ready to Dominate?</h2>
+                        <h2 class="ld-display section-mega-title ld-reveal" data-reveal="Ready to Dominate?">Ready to Dominate?</h2>
                         <p>If you're ready to build a brand, tell your story, and scale your presence, let's start the conversation.</p>
                     </header>
 
@@ -3743,53 +3462,53 @@
 
     </main>
 
-    <!-- STICKY REVEAL FOOTER (Zero Balls Effect) -->
-    <footer class="ft frame" id="footer">
-        <div class="ft__card" id="footerCard">
-            <div class="ft__grid-bg"></div>
-            <div class="ft__top">
-                <div class="ft__brand">
-                    <img src="img/logo.png" alt="LOAD" class="ft__logo-img">
-                    <p class="ft__line">Content-driven brand building agency. Systematic brand acceleration from obscurity to authority.</p>
-                    <a class="ft__mail" href="mailto:loadqueries@gmail.com">loadqueries@gmail.com</a>
+    
+    <footer class="ft-dock ld-section" id="footer">
+        <div class="ft-dock__card" id="footerCard">
+            <div class="ft-dock__grid"></div>
+            <div class="ft-dock__top">
+                <div class="ft-dock__brand">
+                    <img src="img/logo.png" alt="LOAD" class="ft-dock__logo">
+                    <p class="ft-dock__line">Content-driven brand building agency. Systematic brand acceleration from obscurity to authority.</p>
+                    <a class="ft-dock__mail" href="mailto:loadqueries@gmail.com">loadqueries@gmail.com</a>
                     <div class="ft__pills">
-                        <a href="https://instagram.com/loadxstudios/" target="_blank" rel="noopener noreferrer" class="ft__pill">Instagram</a>
-                        <a href="https://wa.me/919025268869?text=i%20have%20redirected%20here%20from%20the%20link%20on%20website" target="_blank" rel="noopener noreferrer" class="ft__pill">WhatsApp</a>
-                        <a href="tel:+919025268869" class="ft__pill">+91 90252 68869</a>
+                        <a href="https://instagram.com/loadxstudios/" target="_blank" rel="noopener noreferrer" class="ft-dock__pill">Instagram</a>
+                        <a href="https://wa.me/919025268869?text=i%20have%20redirected%20here%20from%20the%20link%20on%20website" target="_blank" rel="noopener noreferrer" class="ft-dock__pill">WhatsApp</a>
+                        <a href="tel:+919025268869" class="ft-dock__pill">+91 90252 68869</a>
                     </div>
                 </div>
 
-                <div class="ft__cols">
+                <div class="ft-dock__cols">
                     <div>
                         <p class="ft__col-label">Sections</p>
-                        <button type="button" class="ft__link" onclick="scrollToId('about')">About</button>
-                        <button type="button" class="ft__link" onclick="scrollToId('services')">Services</button>
-                        <button type="button" class="ft__link" onclick="scrollToId('playbook')">Playbook</button>
-                        <button type="button" class="ft__link" onclick="scrollToId('clients')">Clients</button>
+                        <button type="button" class="ft-dock__link" onclick="jumpToSection('about')">About</button>
+                        <button type="button" class="ft-dock__link" onclick="jumpToSection('services')">Services</button>
+                        <button type="button" class="ft-dock__link" onclick="jumpToSection('playbook')">Playbook</button>
+                        <button type="button" class="ft-dock__link" onclick="jumpToSection('clients')">Clients</button>
                     </div>
                     <div>
                         <p class="ft__col-label">Connect</p>
-                        <a href="mailto:loadqueries@gmail.com" class="ft__link">Email</a>
-                        <a href="https://instagram.com/loadxstudios/" target="_blank" rel="noopener noreferrer" class="ft__link">Instagram</a>
-                        <a href="https://wa.me/919025268869?text=i%20have%20redirected%20here%20from%20the%20link%20on%20website" target="_blank" rel="noopener noreferrer" class="ft__link">WhatsApp</a>
-                        <a href="tel:+919025268869" class="ft__link">Call Us</a>
+                        <a href="mailto:loadqueries@gmail.com" class="ft-dock__link">Email</a>
+                        <a href="https://instagram.com/loadxstudios/" target="_blank" rel="noopener noreferrer" class="ft-dock__link">Instagram</a>
+                        <a href="https://wa.me/919025268869?text=i%20have%20redirected%20here%20from%20the%20link%20on%20website" target="_blank" rel="noopener noreferrer" class="ft-dock__link">WhatsApp</a>
+                        <a href="tel:+919025268869" class="ft-dock__link">Call Us</a>
                     </div>
-                    <div class="ft__actions">
-                        <button type="button" class="btn-load btn-load--white btn-load--m magnetic-btn" onclick="scrollToId('top')">
+                    <div class="ft-dock__actions">
+                        <button type="button" class="btn-load btn-load--white btn-load--m magnetic-btn" onclick="jumpToSection('top')">
                             <span>Back to top ↑</span>
                         </button>
                     </div>
                 </div>
             </div>
 
-            <div class="ft__bottom">
+            <div class="ft-dock__bottom">
                 <p class="ft__legal">© 2025 LOAD. Based in India | Working Globally.</p>
-                <span class="ft__giant" aria-hidden="true">DOMINATE</span>
+                <span class="ft-dock__giant" aria-hidden="true">DOMINATE</span>
             </div>
         </div>
     </footer>
 
-    <!-- FULL CLIENT CASE-STUDY MODAL -->
+    
     <div class="modal-overlay" id="testimonialModal" data-lenis-prevent>
         <div class="modal-card" data-lenis-prevent>
             <button type="button" class="close-modal-btn" onclick="closeTestimonialModal()" aria-label="Close modal">×</button>
@@ -3812,8 +3531,8 @@
     </div>
 
     <script>
-        const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const scrollState = { velocity: 0, direction: 1, lenis: null };
+        const isReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const ldScroll = { velocity: 0, direction: 1, lenis: null };
 
         const pointerState = { x: window.innerWidth / 2, y: window.innerHeight / 3, active: false };
         const pointerSubs = new Set();
@@ -3831,24 +3550,22 @@
             }
         }, { passive: true });
 
-        function onPointer(fn) {
+        function trackPointer(fn) {
             pointerSubs.add(fn);
             return () => pointerSubs.delete(fn);
         }
 
-        function scrollToId(id) {
+        function jumpToSection(id) {
             const el = document.getElementById(id);
             if (!el) return;
-            if (scrollState.lenis) {
-                scrollState.lenis.scrollTo(el, { offset: id === 'top' ? 0 : -24, duration: 1.15 });
+            if (ldScroll.lenis) {
+                ldScroll.lenis.scrollTo(el, { offset: id === 'top' ? 0 : -24, duration: 1.15 });
             } else {
-                el.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth' });
+                el.scrollIntoView({ behavior: isReducedMotion() ? 'auto' : 'smooth' });
             }
         }
 
-        /* ==========================================================================
-           CLIENT VERBATIM DATA (Unchanged from index.html)
-           ========================================================================== */
+        /* CLIENT VERBATIM DATA */
         const clientsData = [
             {
                 key: 'murugan',
@@ -4019,30 +3736,26 @@
             }
         ];
 
-        /* ==========================================================================
-           BOOT SEQUENCE
-           ========================================================================== */
+        /* BOOT SEQUENCE */
         window.addEventListener('load', () => {
             if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
             window.scrollTo(0, 0);
-            initBgCanvas();
-            initSmoothScroll();
-            initNavMorphBehavior();
-            runLogoMorphIntro();
-            initMaskedReveals();
-            initMagneticButtons();
-            initFutureTilt();
-            initServiceRail();
-            initPlaybookStack();
-            initImpactCounter();
-            initClientsSection();
-            initFooterParallax();
+            mountAmbientCanvas();
+            bootLenis();
+            mountGlassNavbar();
+            playBrandIntro();
+            mountWordReveal();
+            mountMagneticActions();
+            mountFutureConsole();
+            mountDragCapabilities();
+            mountPlaybookDeck();
+            mountImpactMetrics();
+            mountClientsStage();
+            mountFooterDock();
         });
 
-        /* ==========================================================================
-           GLOBAL ANIMATED ABSTRACT CANVAS (Flowing Vector Ribbons — Zero Balls!)
-           ========================================================================== */
-        function initBgCanvas() {
+        /* GLOBAL ANIMATED ABSTRACT CANVAS */
+        function mountAmbientCanvas() {
             const canvas = document.getElementById('bgCanvas');
             const spotlight = document.getElementById('bgSpotlight');
             if (!canvas) return;
@@ -4059,38 +3772,41 @@
             resize();
             window.addEventListener('resize', resize);
 
-            if (spotlight && !reducedMotion() && typeof gsap !== 'undefined') {
+            if (spotlight && !isReducedMotion() && typeof gsap !== 'undefined') {
                 const sx = gsap.quickTo(spotlight, 'x', { duration: 1.2, ease: 'power2.out' });
                 const sy = gsap.quickTo(spotlight, 'y', { duration: 1.2, ease: 'power2.out' });
-                onPointer((p) => {
+                trackPointer((p) => {
                     if (!p.active) return;
                     sx((p.x / W - 0.5) * 380);
                     sy((p.y / H - 0.5) * 280);
                 });
             }
 
-            if (reducedMotion()) return;
+            if (isReducedMotion()) return;
+
+            const waves = [
+                { y: 0.25, amp: 58, freq: 0.0032, speed: 1.0, color: 'rgba(158, 27, 50, 0.22)', lw: 2 },
+                { y: 0.48, amp: 74, freq: 0.0025, speed: -0.75, color: 'rgba(255, 255, 255, 0.09)', lw: 1.4 },
+                { y: 0.68, amp: 64, freq: 0.0038, speed: 1.25, color: 'rgba(158, 27, 50, 0.18)', lw: 1.8 },
+                { y: 0.84, amp: 48, freq: 0.0028, speed: -0.9, color: 'rgba(255, 255, 255, 0.07)', lw: 1.2 }
+            ];
 
             let phase = 0;
             const draw = () => {
-                const velBoost = Math.min(Math.abs(scrollState.velocity || 0) * 0.002, 0.04);
+                if (document.hidden) {
+                    requestAnimationFrame(draw);
+                    return;
+                }
+                const velBoost = Math.min(Math.abs(ldScroll.velocity || 0) * 0.002, 0.04);
                 phase += 0.009 + velBoost;
-
                 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
                 ctx.clearRect(0, 0, W, H);
 
-                // Flowing glowing architectural ribbons
-                const waves = [
-                    { yBase: H * 0.25, amp: 58, freq: 0.0032, speed: 1.0, color: 'rgba(158, 27, 50, 0.22)', lw: 2 },
-                    { yBase: H * 0.48, amp: 74, freq: 0.0025, speed: -0.75, color: 'rgba(255, 255, 255, 0.09)', lw: 1.4 },
-                    { yBase: H * 0.68, amp: 64, freq: 0.0038, speed: 1.25, color: 'rgba(158, 27, 50, 0.18)', lw: 1.8 },
-                    { yBase: H * 0.84, amp: 48, freq: 0.0028, speed: -0.9, color: 'rgba(255, 255, 255, 0.07)', lw: 1.2 }
-                ];
-
                 for (const w of waves) {
+                    const yBase = H * w.y;
                     ctx.beginPath();
                     for (let x = 0; x <= W; x += 28) {
-                        const y = w.yBase +
+                        const y = yBase +
                             Math.sin(x * w.freq + phase * w.speed) * w.amp +
                             Math.cos(x * w.freq * 0.6 - phase * w.speed * 0.7) * (w.amp * 0.4);
                         if (x === 0) ctx.moveTo(x, y);
@@ -4106,14 +3822,14 @@
             requestAnimationFrame(draw);
         }
 
-        function initSmoothScroll() {
-            if (reducedMotion() || typeof Lenis === 'undefined') return;
+        function bootLenis() {
+            if (isReducedMotion() || typeof Lenis === 'undefined') return;
             const lenis = new Lenis({ lerp: 0.11, wheelMultiplier: 1 });
-            scrollState.lenis = lenis;
+            ldScroll.lenis = lenis;
 
             lenis.on('scroll', (e) => {
-                scrollState.velocity = e.velocity || 0;
-                if (e.direction) scrollState.direction = e.direction;
+                ldScroll.velocity = e.velocity || 0;
+                if (e.direction) ldScroll.direction = e.direction;
                 if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.update();
             });
 
@@ -4130,28 +3846,24 @@
             }
         }
 
-        /* ==========================================================================
-           OPENING ANIMATION: HANDS 'O' -> FULL LOAD LOGO -> DOCKS INTO NAVBAR
-           ========================================================================== */
-        function runLogoMorphIntro() {
+        /* OPENING ANIMATION */
+        function playBrandIntro() {
             const loader = document.getElementById('loader');
             const stage = document.getElementById('introLogoStage');
             const handsO = document.getElementById('introHandsO');
             const fullLogo = document.getElementById('introFullLogo');
-            const ring = document.getElementById('loaderBgRing');
-            const caption = document.getElementById('introCaption');
             const glassNav = document.getElementById('glassNavStage');
             const mobileOrb = document.getElementById('mobileGlassOrb');
             const navTargetLogo = document.getElementById('navTargetLogo');
             const activeDockTarget = (window.innerWidth <= 860 && mobileOrb) ? mobileOrb : navTargetLogo;
 
-            if (reducedMotion() || typeof gsap === 'undefined') {
+            if (isReducedMotion() || typeof gsap === 'undefined') {
                 if (loader) loader.style.display = 'none';
                 return;
             }
 
             gsap.registerPlugin(ScrollTrigger);
-            if (scrollState.lenis) scrollState.lenis.stop();
+            if (ldScroll.lenis) ldScroll.lenis.stop();
             if (glassNav) gsap.set(glassNav, { autoAlpha: 0 });
             if (mobileOrb) gsap.set(mobileOrb, { autoAlpha: 0 });
             if (navTargetLogo) gsap.set(navTargetLogo, { opacity: 0 });
@@ -4173,11 +3885,11 @@
                     if (loader) loader.style.display = 'none';
                     if (navTargetLogo) gsap.set(navTargetLogo, { opacity: 1 });
                     if (glassNav) gsap.set(glassNav, { clearProps: 'transform' });
-                    if (scrollState.lenis) scrollState.lenis.start();
+                    if (ldScroll.lenis) ldScroll.lenis.start();
                 }
             });
 
-            // Phase 1: Centered Hands 'O' rotates once and fades out cleanly as rotation finishes
+
             tl.fromTo(handsO,
                 { scale: 0.6, rotate: -360, opacity: 0 },
                 { scale: 1, rotate: 0, opacity: 1, duration: 0.85, ease: 'power2.out' }
@@ -4188,14 +3900,14 @@
                 duration: 0.28,
                 ease: 'power2.in'
             }, '>-0.28')
-            // Phase 2: Short beat after 'O' vanishes, then fade in full LOAD logo
+
             .to(fullLogo, {
                 opacity: 1,
                 scale: 1,
                 duration: 0.45,
                 ease: 'power3.out'
             }, '+=0.35')
-            // Phase 3: Smooth synchronized flight of the formed LOAD logo directly into the navbar slot
+
             .to(stage, {
                 x: () => getDockMetrics().dx,
                 y: () => getDockMetrics().dy,
@@ -4222,9 +3934,9 @@
                 duration: 0.16,
                 ease: 'power1.out'
             })
-            // Phase 4: Hero Choreography
+
             .from('.hero-step-txt', { y: 24, opacity: 0, duration: 0.55, ease: 'back.out(1.6)', stagger: 0.08, clearProps: 'transform' }, '-=0.52')
-            .from('.hero__letter', {
+            .from('.ld-hero__letter', {
                 y: 80,
                 rotate: (i) => (i % 2 ? 10 : -10),
                 opacity: 0,
@@ -4233,24 +3945,22 @@
                 stagger: 0.045,
                 clearProps: 'transform'
             }, '-=0.4')
-            .from('.hero__sub', { y: 20, opacity: 0, duration: 0.55, ease: 'power3.out', clearProps: 'transform' }, '-=0.45')
-            .from('.hero__pillar', { y: 18, opacity: 0, duration: 0.45, stagger: 0.06, ease: 'power2.out', clearProps: 'transform' }, '-=0.35');
+            .from('.ld-hero__sub', { y: 20, opacity: 0, duration: 0.55, ease: 'power3.out', clearProps: 'transform' }, '-=0.45')
+            .from('.ld-hero__pillar', { y: 18, opacity: 0, duration: 0.45, stagger: 0.06, ease: 'power2.out', clearProps: 'transform' }, '-=0.35');
         }
 
-        /* ==========================================================================
-           WORD-BY-WORD MASKED REVEALS
-           ========================================================================== */
-        function initMaskedReveals() {
-            document.querySelectorAll('.rv-text').forEach((el) => {
+        /* WORD-BY-WORD MASKED REVEALS */
+        function mountWordReveal() {
+            document.querySelectorAll('.ld-reveal').forEach((el) => {
                 const raw = el.getAttribute('data-reveal') || el.textContent || '';
                 const lines = raw.split('\n');
                 el.innerHTML = lines.map((line) => {
                     const words = line.trim().split(' ');
-                    return `<span class="rv-line">${words.map((w, j) => `<span class="rv-word">${w}${j < words.length - 1 ? '&nbsp;' : ''}</span>`).join('')}</span>`;
+                    return `<span class="ld-line">${words.map((w, j) => `<span class="ld-word">${w}${j < words.length - 1 ? '&nbsp;' : ''}</span>`).join('')}</span>`;
                 }).join('');
 
-                if (reducedMotion() || typeof gsap === 'undefined') return;
-                const words = el.querySelectorAll('.rv-word');
+                if (isReducedMotion() || typeof gsap === 'undefined') return;
+                const words = el.querySelectorAll('.ld-word');
                 gsap.set(words, { yPercent: 115, rotate: 6 });
                 ScrollTrigger.create({
                     trigger: el,
@@ -4261,11 +3971,9 @@
             });
         }
 
-        /* ==========================================================================
-           MAGNETIC SPRING BUTTONS
-           ========================================================================== */
-        function initMagneticButtons() {
-            if (reducedMotion() || typeof gsap === 'undefined') return;
+        /* MAGNETIC SPRING BUTTONS */
+        function mountMagneticActions() {
+            if (isReducedMotion() || typeof gsap === 'undefined') return;
             document.querySelectorAll('.magnetic-btn').forEach((node) => {
                 const xTo = gsap.quickTo(node, 'x', { duration: 0.5, ease: 'power3.out' });
                 const yTo = gsap.quickTo(node, 'y', { duration: 0.5, ease: 'power3.out' });
@@ -4284,12 +3992,10 @@
             });
         }
 
-        /* ==========================================================================
-           HORIZONTAL FROSTED-GLASS NAVBAR SIMULATION (EQUAL COLUMNS + V1 UNDERLINE)
-           ========================================================================== */
+        /* HORIZONTAL FROSTED-GLASS NAVBAR SIMULATION */
         let glassNavCtrl = null;
 
-        function initNavMorphBehavior() {
+        function mountGlassNavbar() {
             const stage = document.getElementById('glassNavStage');
             if (!stage) return;
 
@@ -4318,7 +4024,7 @@
             const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
             const easeOut = (t) => 1 - Math.pow(1 - t, 3);
 
-            // Always start open on load/refresh so the intro LOAD logo docks cleanly into #navTargetLogo
+
             const m = {
                 open: 1,
                 pp: 1,
@@ -4383,7 +4089,7 @@
             };
 
             const step = (dt) => {
-                if (reducedMotion()) {
+                if (isReducedMotion()) {
                     m.pp = m.open;
                     m.glow = m.open;
                     return;
@@ -4397,7 +4103,7 @@
             };
 
             const draw = () => {
-                // Sheet expands FIRST during [0 .. 0.62], and when closing stays wide until content finishes fading out at 0.68
+
                 const sp = easeInOut(clampV(m.pp / 0.62, 0, 1));
                 const w = lerpV(ORB_D, OPEN_W, sp);
                 const h = lerpV(ORB_D, OPEN_H, sp);
@@ -4424,12 +4130,12 @@
                 const haloOp = (Math.round(g * 50) / 50).toFixed(2);
                 setStyleProp(haloEl, 'opacity', haloOp);
 
-                // Closed 'O' orb logo disappears early on open, returns near end of close
+
                 const orbFade = 1 - easeOut(clampV(m.pp / 0.24, 0, 1));
                 setStyleProp(orbLogoEl, 'opacity', orbFade.toFixed(3));
                 setStyleProp(orbLogoEl, 'transform', `scale(${lerpV(0.76, 1, orbFade).toFixed(3)})`);
 
-                // Vertical separators appear AFTER sheet expands (pp in [0.66 .. 0.94]) and fade out BEFORE shrink
+
                 const sepU = easeOut(clampV((m.pp - 0.66) / 0.28, 0, 1));
                 lineEls.forEach((lineEl, i) => {
                     const lx = sx + SEPS[i] * (w / OPEN_W);
@@ -4440,7 +4146,7 @@
                     setStyleProp(lineEl, '--a', (0.12 * sepU).toFixed(3));
                 });
 
-                // Logo & text fade IN late after expansion [0.68 .. 0.98], and fade OUT fast [1.0 -> 0.68] before shrink
+
                 const revealNode = (el, start, span) => {
                     const u = easeOut(clampV((m.pp - start) / span, 0, 1));
                     setStyleProp(el, 'opacity', u.toFixed(3));
@@ -4466,12 +4172,34 @@
                 });
             };
 
+            let rafId = 0;
+            let lastT = performance.now();
+            const tick = (now) => {
+                rafId = 0;
+                const dt = Math.min(0.05, Math.max(0.001, (now - lastT) / 1000));
+                lastT = now;
+                step(dt);
+                draw();
+                const targetPp = m.open ? 1 : 0;
+                const targetGlow = m.open ? 1 : 0;
+                if (Math.abs(m.pp - targetPp) > 0.001 || Math.abs(m.glow - targetGlow) > 0.002) {
+                    rafId = requestAnimationFrame(tick);
+                }
+            };
+            const wakeNav = () => {
+                if (!rafId) {
+                    lastT = performance.now();
+                    rafId = requestAnimationFrame(tick);
+                }
+            };
+
             sheetEl.addEventListener('click', () => {
                 if (m.open === 0) {
                     m.open = 1;
                     m.manualOpen = true;
                     m.manualClosedTop = false;
                     m.expandedAtY = window.scrollY || 0;
+                    wakeNav();
                 }
             });
 
@@ -4480,6 +4208,7 @@
                 m.open = 0;
                 m.manualOpen = false;
                 if ((window.scrollY || 0) < 110) m.manualClosedTop = true;
+                wakeNav();
             });
 
             itemEls.forEach((btn, k) => {
@@ -4488,10 +4217,9 @@
                     m.manualOpen = true;
                     m.jumpHoldUntil = performance.now() + 1450;
                     m.expandedAtY = window.scrollY || 0;
-                    scrollToId(SECTION_IDS[k]);
-                    setTimeout(() => {
-                        m.expandedAtY = window.scrollY || 0;
-                    }, 1250);
+                    wakeNav();
+                    jumpToSection(SECTION_IDS[k]);
+                    setTimeout(() => { m.expandedAtY = window.scrollY || 0; }, 1250);
                 });
             });
 
@@ -4500,118 +4228,83 @@
                     m.open = 0;
                     m.manualOpen = false;
                     if ((window.scrollY || 0) < 110) m.manualClosedTop = true;
+                    wakeNav();
                 }
             });
 
-            window.addEventListener('scroll', syncScroll, { passive: true });
+            window.addEventListener('scroll', () => { syncScroll(); wakeNav(); }, { passive: true });
             syncScroll();
             draw();
 
-            let lastT = performance.now();
-            const tick = (now) => {
-                const dt = Math.min(0.05, Math.max(0.001, (now - lastT) / 1000));
-                lastT = now;
-                step(dt);
-                draw();
-                requestAnimationFrame(tick);
-            };
-            requestAnimationFrame(tick);
-
             glassNavCtrl = {
-                open: () => { m.open = 1; m.manualOpen = true; },
-                close: () => { m.open = 0; m.manualOpen = false; }
+                open: () => { m.open = 1; m.manualOpen = true; wakeNav(); },
+                close: () => { m.open = 0; m.manualOpen = false; wakeNav(); }
             };
-        }
-
-        function navJump(id) {
-            if (glassNavCtrl) glassNavCtrl.close();
-            scrollToId(id);
         }
 
         let isMenuOpen = false;
-        function setMenuOpen(open) {
+        function toggleDrawer(open) {
             isMenuOpen = open;
             const root = document.getElementById('fullMenu');
             if (!root) return;
-            const pills = root.querySelectorAll('.menu__pill');
-            const emblem = document.getElementById('menuEmblem');
+            const sheet = root.querySelector('.ld-drawer__sheet');
+            const items = root.querySelectorAll('.ld-drawer__item');
 
             if (open) {
-                if (scrollState.lenis) scrollState.lenis.stop();
+                if (ldScroll.lenis) ldScroll.lenis.stop();
                 root.setAttribute('aria-hidden', 'false');
-                if (typeof gsap !== 'undefined' && !reducedMotion()) {
+                if (typeof gsap !== 'undefined' && !isReducedMotion()) {
                     gsap.set(root, { autoAlpha: 1 });
-                    gsap.fromTo(root, { clipPath: 'circle(0% at 50% 0%)' }, { clipPath: 'circle(150% at 50% 0%)', duration: 0.65, ease: 'power3.inOut' });
-                    gsap.fromTo(pills,
-                        { y: () => -window.innerHeight * 0.7, rotate: () => gsap.utils.random(-24, 24) },
-                        { y: 0, rotate: -2, duration: 0.95, ease: 'elastic.out(1, 0.58)', stagger: 0.06, delay: 0.2 }
-                    );
-                    if (emblem) gsap.fromTo(emblem, { scale: 0, rotate: -35 }, { scale: 1, rotate: 0, duration: 0.7, ease: 'back.out(2)', delay: 0.4 });
+                    gsap.fromTo(root, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power2.out' });
+                    if (sheet) gsap.fromTo(sheet, { x: 80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.42, ease: 'power3.out' });
+                    gsap.fromTo(items, { x: 24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.36, stagger: 0.04, delay: 0.1, ease: 'power2.out', clearProps: 'transform' });
                 } else {
                     root.style.visibility = 'visible';
                     root.style.opacity = '1';
-                    root.style.clipPath = 'none';
                 }
             } else {
-                if (scrollState.lenis) scrollState.lenis.start();
+                if (ldScroll.lenis) ldScroll.lenis.start();
                 root.setAttribute('aria-hidden', 'true');
-                if (typeof gsap !== 'undefined' && !reducedMotion()) {
-                    gsap.to(root, {
-                        clipPath: 'circle(0% at 50% 0%)',
-                        duration: 0.45,
-                        ease: 'power3.in',
-                        onComplete: () => gsap.set(root, { autoAlpha: 0 })
-                    });
+                if (typeof gsap !== 'undefined' && !isReducedMotion()) {
+                    if (sheet) gsap.to(sheet, { x: 64, opacity: 0, duration: 0.26, ease: 'power2.in' });
+                    gsap.to(root, { opacity: 0, duration: 0.28, ease: 'power2.in', onComplete: () => gsap.set(root, { autoAlpha: 0 }) });
                 } else {
                     root.style.visibility = 'hidden';
                 }
             }
         }
 
-        function menuNavigate(id) {
-            setMenuOpen(false);
-            setTimeout(() => scrollToId(id), 320);
+        function drawerGo(id) {
+            toggleDrawer(false);
+            setTimeout(() => jumpToSection(id), 320);
         }
 
-        /* ==========================================================================
-           ABOUT: 3D CURSOR-TILTING "WHAT'S NEXT" STAGE
-           ========================================================================== */
-        function initFutureTilt() {
+        /* ABOUT */
+        function mountFutureConsole() {
             const wrap = document.getElementById('futureStageWrap');
             const stage = document.getElementById('futureStage');
-            if (!wrap || !stage || reducedMotion() || typeof gsap === 'undefined') return;
+            if (!wrap || !stage || isReducedMotion() || typeof gsap === 'undefined') return;
 
             const rx = gsap.quickTo(stage, 'rotationX', { duration: 0.75, ease: 'power3.out' });
             const ry = gsap.quickTo(stage, 'rotationY', { duration: 0.75, ease: 'power3.out' });
-
-            wrap.addEventListener('pointermove', (e) => {
-                const r = wrap.getBoundingClientRect();
-                ry(((e.clientX - r.left) / r.width - 0.5) * 14);
-                rx(-((e.clientY - r.top) / r.height - 0.5) * 10);
-            });
-            wrap.addEventListener('pointerleave', () => { rx(0); ry(0); });
-
-            // Cursor-repelling physics for floating chips (moves away from pointer)
-            const chipWraps = [...stage.querySelectorAll('.future-chip-wrap')];
-            const chipControllers = chipWraps.map((cw) => ({
+            const chipControllers = [...stage.querySelectorAll('.future-chip-wrap')].map((cw) => ({
                 el: cw,
                 qx: gsap.quickTo(cw, 'x', { duration: 0.55, ease: 'power3.out' }),
                 qy: gsap.quickTo(cw, 'y', { duration: 0.55, ease: 'power3.out' })
             }));
 
             wrap.addEventListener('pointermove', (e) => {
-                const px = e.clientX;
-                const py = e.clientY;
+                const r = wrap.getBoundingClientRect();
+                ry(((e.clientX - r.left) / r.width - 0.5) * 14);
+                rx(-((e.clientY - r.top) / r.height - 0.5) * 10);
+                const px = e.clientX, py = e.clientY;
                 chipControllers.forEach((ctrl) => {
                     const rect = ctrl.el.getBoundingClientRect();
-                    const cx = rect.left + rect.width / 2;
-                    const cy = rect.top + rect.height / 2;
-                    const dx = cx - px;
-                    const dy = cy - py;
+                    const dx = (rect.left + rect.width / 2) - px;
+                    const dy = (rect.top + rect.height / 2) - py;
                     const dist = Math.hypot(dx, dy);
-                    const radius = 210;
-                    if (dist < radius && dist > 0.1) {
-                        const force = (1 - dist / radius) * 34;
+                    if (dist < 210 && dist > 0.1) {
+                        const force = (1 - dist / 210) * 34;
                         ctrl.qx((dx / dist) * force);
                         ctrl.qy((dy / dist) * force);
                     } else {
@@ -4620,12 +4313,9 @@
                     }
                 });
             });
-
             wrap.addEventListener('pointerleave', () => {
-                chipControllers.forEach((ctrl) => {
-                    ctrl.qx(0);
-                    ctrl.qy(0);
-                });
+                rx(0); ry(0);
+                chipControllers.forEach((ctrl) => { ctrl.qx(0); ctrl.qy(0); });
             });
 
             gsap.from(stage.querySelectorAll('.future-chip-wrap'), {
@@ -4639,10 +4329,8 @@
             });
         }
 
-        /* ==========================================================================
-           SERVICES: DRAG-TO-SCROLL RAIL + CARD FLIP
-           ========================================================================== */
-        function initServiceRail() {
+        /* SERVICES */
+        function mountDragCapabilities() {
             const el = document.getElementById('servicesRail');
             if (!el) return;
             let down = false, sx = 0, sl = 0, v = 0, lx = 0, moved = 0, raf = 0;
@@ -4657,7 +4345,7 @@
             el.addEventListener('pointerdown', (e) => {
                 down = true; moved = 0; sx = lx = e.clientX; sl = el.scrollLeft;
                 cancelAnimationFrame(raf);
-                el.classList.add('is-drag');
+                el.classList.add('is-dragging');
             });
 
             window.addEventListener('pointermove', (e) => {
@@ -4672,7 +4360,7 @@
             window.addEventListener('pointerup', () => {
                 if (!down) return;
                 down = false;
-                el.classList.remove('is-drag');
+                el.classList.remove('is-dragging');
                 glide();
             });
 
@@ -4680,8 +4368,8 @@
                 if (moved > 6) { e.stopPropagation(); e.preventDefault(); }
             }, true);
 
-            if (!reducedMotion() && typeof gsap !== 'undefined') {
-                const slots = [...el.querySelectorAll('.sc-slot')];
+            if (!isReducedMotion() && typeof gsap !== 'undefined') {
+                const slots = [...el.querySelectorAll('.cap-slot')];
                 slots.forEach((slot, i) => {
                     gsap.set(slot, { zIndex: slots.length - i });
                     gsap.fromTo(slot,
@@ -4710,27 +4398,27 @@
             }
         }
 
-        function toggleServiceCard(btn) {
-            const wasFlipped = btn.classList.contains('is-flipped');
-            document.querySelectorAll('#servicesRail .sc.is-flipped').forEach((card) => {
-                card.classList.remove('is-flipped');
+        function flipCapabilityCard(btn) {
+            const wasFlipped = btn.classList.contains('is-turned');
+            document.querySelectorAll('#servicesRail .cap-card.is-turned').forEach((card) => {
+                card.classList.remove('is-turned');
             });
-            if (!wasFlipped) btn.classList.add('is-flipped');
+            if (!wasFlipped) btn.classList.add('is-turned');
         }
 
-        function nudgeServiceRail(dir) {
+        function stepCapabilitiesRail(dir) {
             const el = document.getElementById('servicesRail');
             if (!el) return;
-            el.scrollBy({ left: dir * 380, behavior: reducedMotion() ? 'auto' : 'smooth' });
+            el.scrollBy({ left: dir * 380, behavior: isReducedMotion() ? 'auto' : 'smooth' });
         }
 
         /* ==========================================================================
            PLAYBOOK: STICKY STACKING CARDS
            ========================================================================== */
-        function initPlaybookStack() {
+        function mountPlaybookDeck() {
             const container = document.getElementById('playbook');
-            if (!container || reducedMotion() || typeof gsap === 'undefined') return;
-            const cards = gsap.utils.toArray('#playbook .how__card');
+            if (!container || isReducedMotion() || typeof gsap === 'undefined') return;
+            const cards = gsap.utils.toArray('#playbook .pb-card');
 
             const mm = gsap.matchMedia();
             mm.add('(min-width: 769px)', () => {
@@ -4750,7 +4438,7 @@
             });
 
             cards.forEach((card) => {
-                const art = card.querySelector('.how__art-box');
+                const art = card.querySelector('.pb-art-box');
                 if (!art) return;
                 gsap.from(art, {
                     scale: 0.55,
@@ -4763,14 +4451,12 @@
             });
         }
 
-        /* ==========================================================================
-           PROOF OF IMPACT COUNTER
-           ========================================================================== */
-        function initImpactCounter() {
+        /* PROOF OF IMPACT COUNTER */
+        function mountImpactMetrics() {
             const section = document.getElementById('impact');
             const counter = document.getElementById('impactCounter');
             if (!section || !counter) return;
-            if (reducedMotion() || typeof gsap === 'undefined') {
+            if (isReducedMotion() || typeof gsap === 'undefined') {
                 counter.textContent = '₹2.36 CR';
                 return;
             }
@@ -4793,14 +4479,12 @@
             });
         }
 
-        /* ==========================================================================
-           CLIENTS SECTION: ROSTER + DIRECTIONAL STAGE TRANSITION + MODAL
-           ========================================================================== */
+        /* CLIENTS SECTION */
         let currentFilter = 'all';
         let filteredIndices = [0, 1, 2, 3, 4, 5, 6];
         let activeCursor = 0;
 
-        function initClientsSection() {
+        function mountClientsStage() {
             renderClientRoster();
             renderClientStage(0);
         }
@@ -4819,11 +4503,33 @@
             renderClientStage(1);
         }
 
+        function updateRailGlowPosition() {
+            const roster = document.getElementById('clientsRoster');
+            const railGlow = document.getElementById('vstackRailGlow');
+            if (!roster || !railGlow) return;
+            const activeBtn = roster.querySelector('.vstack-card.is-active');
+            if (activeBtn) {
+                const rawY = activeBtn.offsetTop + (activeBtn.offsetHeight - 44) / 2;
+                const maxY = Math.max(10, roster.clientHeight - 54);
+                const clampedY = Math.max(10, Math.min(rawY, maxY));
+                railGlow.style.transform = `translateY(${clampedY}px)`;
+                railGlow.style.opacity = '1';
+            }
+        }
+
         function selectClientPos(pos, dir = 1) {
             if (pos === activeCursor) return;
             const prev = activeCursor;
             activeCursor = (pos + filteredIndices.length) % filteredIndices.length;
-            renderClientRoster();
+            const roster = document.getElementById('clientsRoster');
+            if (roster) {
+                roster.querySelectorAll('.vstack-card').forEach((btn, idx) => {
+                    btn.classList.toggle('is-active', idx === activeCursor);
+                });
+                updateRailGlowPosition();
+            } else {
+                renderClientRoster();
+            }
             renderClientStage(dir || (activeCursor > prev ? 1 : -1));
         }
 
@@ -4857,15 +4563,7 @@
                 `;
             }).join('');
 
-            requestAnimationFrame(() => {
-                const activeBtn = roster.querySelector('.vstack-card.is-active');
-                const railGlow = document.getElementById('vstackRailGlow');
-                if (activeBtn && railGlow) {
-                    const topY = activeBtn.offsetTop + (activeBtn.offsetHeight - 44) / 2;
-                    railGlow.style.transform = `translateY(${topY}px)`;
-                    railGlow.style.opacity = '1';
-                }
-            });
+            requestAnimationFrame(updateRailGlowPosition);
         }
 
         function renderClientStage(dir = 0) {
@@ -4918,7 +4616,7 @@
                 `;
             };
 
-            if (dir === 0 || reducedMotion() || typeof gsap === 'undefined') {
+            if (dir === 0 || isReducedMotion() || typeof gsap === 'undefined') {
                 renderMarkup();
                 return;
             }
@@ -4961,10 +4659,10 @@
             if (body) body.innerHTML = data.paragraphs.map((p) => `<p>${p}</p>`).join('');
 
             if (overlay) {
-                if (scrollState.lenis) scrollState.lenis.stop();
+                if (ldScroll.lenis) ldScroll.lenis.stop();
                 document.body.style.overflow = 'hidden';
                 overlay.style.display = 'flex';
-                if (typeof gsap !== 'undefined' && !reducedMotion()) {
+                if (typeof gsap !== 'undefined' && !isReducedMotion()) {
                     gsap.killTweensOf(overlay);
                     gsap.killTweensOf('#testimonialModal .modal-card');
                     gsap.fromTo(overlay, { opacity: 0 }, { opacity: 1, duration: 0.28 });
@@ -4984,10 +4682,10 @@
             const finish = () => {
                 overlay.style.display = 'none';
                 document.body.style.overflow = '';
-                if (scrollState.lenis) scrollState.lenis.start();
+                if (ldScroll.lenis) ldScroll.lenis.start();
             };
 
-            if (typeof gsap !== 'undefined' && !reducedMotion()) {
+            if (typeof gsap !== 'undefined' && !isReducedMotion()) {
                 gsap.to('#testimonialModal .modal-card', { scale: 0.9, opacity: 0, y: 20, duration: 0.22 });
                 gsap.to(overlay, { opacity: 0, duration: 0.25, onComplete: finish });
             } else {
@@ -5003,22 +4701,22 @@
             if (e.key === 'Escape') {
                 const modal = document.getElementById('testimonialModal');
                 if (modal && modal.style.display === 'flex') closeTestimonialModal();
-                else if (isMenuOpen) setMenuOpen(false);
+                else if (isMenuOpen) toggleDrawer(false);
             }
         });
 
         /* ==========================================================================
-           STICKY REVEAL FOOTER (Zero Balls, Uncovers Cleanly Only At Bottom)
+           STICKY REVEAL FOOTER
            ========================================================================== */
-        function initFooterParallax() {
+        function mountFooterDock() {
             const ft = document.getElementById('footer');
             const card = document.getElementById('footerCard');
             const main = document.querySelector('.site-main');
             if (!ft || !card || !main) return;
 
             const layout = () => {
-                const top = card.querySelector('.ft__top');
-                const bottom = card.querySelector('.ft__bottom');
+                const top = card.querySelector('.ft-dock__top');
+                const bottom = card.querySelector('.ft-dock__bottom');
                 if (!top || !bottom) return;
                 const cs = getComputedStyle(card);
                 const fs = getComputedStyle(ft);
@@ -5041,7 +4739,7 @@
                     p = Math.max(0, Math.min(1, (vh - b) / ft.offsetHeight));
                     ft.classList.toggle('is-visible', p > 0.01);
                 }
-                ft.style.setProperty('--p', p.toFixed(4));
+                ft.style.setProperty('--ld-ft-p', p.toFixed(4));
             };
 
             window.addEventListener('scroll', updateProgress, { passive: true });
